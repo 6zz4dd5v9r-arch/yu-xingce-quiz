@@ -2,9 +2,17 @@
 
 导入 PDF 自动生成题库，按模块（言语理解与表达 / 数量关系 / 判断推理 / 资料分析 / 常识判断）或题量分区刷题；答题记录、错题本、收藏与备份都保存在浏览器本机。
 
-## 在线使用
+## 目录
 
-GitHub Pages 部署完成后，打开 `https://6zz4dd5v9r-arch.github.io/yu-xingce-quiz/`。
+- `index.html` — 单文件应用（由 GitHub Actions 从豆包托管同步，也可直接下载到本地双击打开）
+- `.github/workflows/sync.yml` — 同步工作流（推送/手动运行即重新拉取最新版页面并提交）
+
+## 开启 GitHub Pages
+
+1. 用授权本仓库的 GitHub 账号登录
+2. 进入仓库 **Settings → Pages**
+3. **Build and deployment → Source: Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`，点 **Save**
+4. 等 1 分钟左右，访问 `https://6zz4dd5v9r-arch.github.io/yu-xingce-quiz/`
 
 ## 功能
 
@@ -16,5 +24,4 @@ GitHub Pages 部署完成后，打开 `https://6zz4dd5v9r-arch.github.io/yu-xing
 
 ## 说明
 
-- pdf.js 通过 jsDelivr 加载，首次解析 PDF 需要联网
 - 所有数据仅保存在本机 localStorage（键名 `sishua_v1`）
