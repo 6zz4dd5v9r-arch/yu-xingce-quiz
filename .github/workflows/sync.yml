@@ -1,0 +1,36 @@
+name: Sync app html
+
+on:
+  push:
+    paths-ignore:
+      - index.html
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-app
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch page from doubao hosting
+        run: |
+          curl -fsSL "https://4mqxnefymyxrc.doubao.link/app/app_17kyp3hux5r" -o index.html
+          ls -l index.html
+          head -c 300 index.html
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "no change";
+          else
+            git commit -m "chore: sync app html [skip ci]"
+            git push
+          fi
