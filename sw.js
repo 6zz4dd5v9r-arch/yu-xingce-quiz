@@ -1,6 +1,6 @@
-/* Yu行测刷题工具 · Service Worker
+/* 行测刷题助手 · Service Worker
    单文件应用，只需缓存几个静态文件；断网也能正常刷题。 */
-var CACHE = 'yu-xingce-v2';
+var CACHE = 'yu-xingce-v3';
 var ASSETS = ['./index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function (e) {
