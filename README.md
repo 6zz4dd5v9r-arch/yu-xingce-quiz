@@ -2,9 +2,9 @@
 
 导入 PDF / 图片自动生成题库，按「模块 > 考点」两级刷题。图标为蓝底铅笔 + 右下角小字 `yu`。三种形态：
 
-- **安卓 App（DeepSeek 在线版，约 13MB）**：不再内置 1.5B 模型，改用 DeepSeek 官方 API（`deepseek-flash`）在线解题、写解析、识别题型考点、AI 助教对话；内置离线 OCR（Tesseract 中文语言包），能识别扫描版 PDF 和照片。AI 功能需要联网，纯离线刷题 / OCR / 本地规则分类不受影响
-- **网页版**：`index.html`，浏览器直接打开（无 OCR、无 AI，扫描件请用 App 或粘贴文本）
-- **iOS 轻应用（PWA）**：把 `index.html` + `manifest.webmanifest` + `sw.js` + 图标放同一目录，Safari「添加到主屏幕」后全屏独立运行、断网可用（无 AI、无 OCR）
+- **安卓 App（DeepSeek 在线版，约 13MB）**：DeepSeek 官方 API（`deepseek-flash`）在线解题、写解析、识别题型考点、AI 助教对话；内置离线 OCR（Tesseract 中文语言包），能识别扫描版 PDF 和照片
+- **网页版**：`index.html`，浏览器直接打开，已接入同一套 DeepSeek 在线 AI（题型考点识别、答案解析、AI 助教）；无 OCR，扫描件请用 App 或粘贴文本
+- **iOS 轻应用（PWA）**：把 `index.html` + `manifest.webmanifest` + `sw.js` + 图标放同一目录，Safari「添加到主屏幕」后全屏独立运行、断网可刷题；已接入 DeepSeek 在线 AI（需联网），无 OCR
 
 ## 目录
 
@@ -18,13 +18,14 @@
 
 启用后在 iPhone Safari 里打开该地址 → 分享 → 「添加到主屏幕」，主屏 icon 与标题都来自 manifest。
 
+> 注意：网页版与 iOS 版直接调用 DeepSeek 官方接口，API Key 写在页面代码里，查看源码即可看到。建议使用低余额、可随时吊销的 Key；若仓库/页面公开，请勿存入大额余额。
+
 ## 安卓 App
 
 1. 下载 APK 传手机 → 点开安装 → 允许「安装未知来源应用」，桌面显示名称为「行测刷题助手」
 2. 体积约 13MB，无需解压模型；AI 功能需要网络，未联网时仍可刷题、OCR、用本地规则识别题型
-3. 技术构成：WebView 壳（原生 Java）+ 硅基流动 / DeepSeek 在线 API 桥（OpenAI 兼容 `/chat/completions`）+ Tesseract4Android（`assets/tessdata/chi_sim.traineddata`）
-4. AI 请求由 App 内置 Key 发出，已移除模型与 llama.cpp 原生库；如 Key 失效或额度耗尽，需要重新生成 Key 后重新打包
-5. 只做了静态校验与桌面同代码验证，未做真机回归；APK 仅支持 arm64-v8a
+3. 技术构成：WebView 壳（原生 Java）+ API 桥（OpenAI 兼容 `/chat/completions`）+ Tesseract4Android（`assets/tessdata/chi_sim.traineddata`）
+4. 已移除 1.5B 模型与 llama.cpp 原生库；APK 仅支持 arm64-v8a，未做真机回归
 
 ## 题目识别（按题号分块）
 
@@ -32,7 +33,6 @@
 - 不足 3 个选项的编号行不会切断当前题；材料引导语单独成段丢弃，不再被当成题目
 - 卷末「参考答案 / 答案解析」行终止扫描；数字密集的长段落判为材料
 - 申论等主观题：括号/问号短句、或 ≥40 字且含「不超过X字 / 要求 / 给定资料」的块也能成题
-- 三路解析（严格 / 分块 / 宽松）按得分自动取最优；全角数字字母归一、两栏乱序选项、OCR 误认题号修复保留
 - 扫描版 PDF / 图片：App 版自动检测无文字层后走 OCR，预览页也可「文字乱？用 OCR 重识」
 
 ## 分类与考点（对标粉笔）
@@ -42,21 +42,13 @@
 - **用户校正学习库**：手工修改分类或考点后自动记录「题干签名 → 分类/考点」（上限 500 条），相同题干自动套用
 - 分类体系可自定义模块名称、增删改、调序；单题分类与考点可逐题手工调整
 
-## DeepSeek 在线 AI（仅安卓 App）
+## DeepSeek 在线 AI（网页 / iOS / 安卓通用）
 
 - **自动解题并判分**：无标准答案的题点「AI 解答本题（在线）」，模型第一行给出答案、随后给解析，自动回填并判分
 - **AI 助教对话**：顶栏气泡 / 首页「AI 助教」/ 练习页「问 AI 助教」，带当前题目上下文，对话本地保存
 - **批量补全**：题库菜单「DeepSeek 补全答案与解析（在线，逐题生成）」
-- **在线分类**：分类提示词带粉笔考点词表 + 最近用户校正示例；模型 `deepseek-flash`，不可用时自动切换 `deepseek-v4-pro`
-- 说明：Key 写死在 APK 中，可能被提取，建议使用低额度、可随时吊销的 Key；接口由 DeepSeek 官方提供，按量计费
-
-## 功能
-
-- 导入带文字层的 PDF，自动识别题干、选项、答案、解析；App 版支持扫描件与图片 OCR
-- 自定义分类体系，分类与考点均可逐题手工校正
-- 两条识别路：本地规则（离线、秒出）、DeepSeek 在线识别
-- 按分类、按考点或每 N 题一组
-- 答题记录、正确率、错题本、收藏夹、备份与恢复
+- **在线分类**：分类提示词带粉笔考点词表 + 最近用户校正示例；模型 `deepseek-flash`，失败时自动切 `deepseek-v4-pro`
+- 浏览器直接跨域请求 DeepSeek 官方接口（已实测 CORS 可用）；安卓走原生 HttpURLConnection 桥
 
 ## 说明
 
