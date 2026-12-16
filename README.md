@@ -1,15 +1,15 @@
-# Yu行测刷题工具
+# 行测刷题助手（yu）
 
-导入 PDF / 图片自动生成题库，按「模块 > 考点」两级刷题。三种形态：
+导入 PDF / 图片自动生成题库，按「模块 > 考点」两级刷题。图标为蓝底铅笔 + 右下角小字 `yu`。三种形态：
 
 - **网页版**：`index.html`，浏览器直接打开（无 OCR，扫描件请用 App 或粘贴文本）
 - **iOS 轻应用（PWA）**：把 `index.html` + `manifest.webmanifest` + `sw.js` + 图标放同一目录，Safari「添加到主屏幕」后全屏独立运行、断网可用
-- **安卓 App**：内置 DeepSeek 版（约 1.1GB，自带离线大模型写解析、判模块考点）/ 轻量版（约 34MB，纯本地规则引擎）；两个版本都内置离线 OCR（Tesseract + 简体中文语言包），能识别扫描版 PDF 和照片
+- **安卓 App**：内置 DeepSeek 版（约 1.1GB，自带离线大模型写解析、判模块考点）/ 轻量版（约 35MB，纯本地规则引擎）；两个版本都内置离线 OCR（Tesseract + 简体中文语言包），能识别扫描版 PDF 和照片
 
 ## 目录
 
 - `index.html` — 单文件应用（由 GitHub Actions 从豆包托管同步）
-- `manifest.webmanifest` / `sw.js` / `icon.svg` — PWA 配置与离线缓存
+- `manifest.webmanifest` / `sw.js` / `icon.svg` — PWA 配置与离线缓存（图标：铅笔 + yu）
 - `.github/workflows/sync.yml` — 同步工作流（推送/手动运行即重新拉取最新版并提交）
 
 ## 开启 GitHub Pages（iOS 与网页版都靠它）
@@ -26,9 +26,9 @@
 
 ## 安卓 App
 
-1. 下载 APK 传手机 → 点开安装 → 允许「安装未知来源应用」
+1. 下载 APK 传手机 → 点开安装 → 允许「安装未知来源应用」，桌面显示名称为「行测刷题助手」
 2. 内置模型版首次启用时把 1.1GB 模型解到 App 私有目录，约占 2.2GB 空间
-3. 技术构成：WebView 壳（原生 Java）+ llama.cpp 静态链进 `libdsbridge.so`（arm64-v8a）+ DeepSeek-R1-Distill-Qwen-1.5B Q4_K_M + Tesseract4Android（`libtesseract/libleptonica/libjpeg/libpngx.so` + `assets/tessdata/chi_sim.traineddata`）
+3. 技术构成：WebView 壳（原生 Java）+ llama.cpp 静态链进 `libdsbridge.so`（arm64-v8a）+ DeepSeek-R1-Distill-Qwen-1.5B Q4_K_M + Tesseract4Android（`assets/tessdata/chi_sim.traineddata`）
 4. 手机 CPU 上大约 5–15 字/秒，判一题 5–15 秒，写解析十几秒；OCR 每页约 2–6 秒；未做真机回归，只做了静态校验与桌面同代码验证
 5. 已移除外部 AI 接口设置（不再需要填任何 Key）
 
