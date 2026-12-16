@@ -1,6 +1,6 @@
 {
-  "name": "Yu行测刷题工具",
-  "short_name": "Yu行测",
+  "name": "行测刷题助手",
+  "short_name": "行测刷题助手",
   "description": "导入 PDF 自动生成题库，按模块与考点刷题，数据保存在本机",
   "lang": "zh-CN",
   "start_url": "./index.html",
