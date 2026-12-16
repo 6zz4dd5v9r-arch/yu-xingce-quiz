@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-inspector-id="html:4cac572b:0">
-<head data-inspector-id="html:4cac572b:1"><script id="ccm-html-header-ssr-bootstrap">(function parentBootstrap(material, options) {
+<html lang="zh-CN" data-inspector-id="html:3d912c50:0">
+<head data-inspector-id="html:3d912c50:1"><script id="ccm-html-header-ssr-bootstrap">(function parentBootstrap(material, options) {
   if (window.__CCM_HEADER_SSR__ || document.getElementById('miaoda-html-comment')) {
     return;
   }
@@ -230,12 +230,16 @@
   const timer = window.setTimeout(() => release(false), 30000);
   performance.mark('ccm-html-header-ssr-visible');
 })({"version":1,"sources":["src/header/ssr-style.css","src/header/restore-icon.ts","src/header/i18n.ts","src/header/watermark.ts"],"sourceHash":"37d2463a4f486e5c6d606affb8e881ae847dcfc333c150634f5258044a0034e7","css":"/* Public first-frame Header skeleton, restore control, and watermark styles. */\n.ccm-header-shell {\n  --ccm-header-bg: #fff;\n  --ccm-header-text: #1f2329;\n  --ccm-header-subtext: #646a73;\n  --ccm-header-icon: #8f959e;\n  --ccm-header-border: #dee0e3;\n  --ccm-header-hover: rgba(31, 35, 41, 8%);\n  --ccm-header-shadow: 0 4px 8px -8px rgba(31, 35, 41, 6%), 0 6px 12px rgba(31, 35, 41, 4%),\n    0 8px 24px 8px rgba(31, 35, 41, 4%);\n\n  position: fixed;\n  z-index: 100;\n  inset: 0;\n  pointer-events: none;\n  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\n  color: var(--ccm-header-text);\n}\n\n@media (prefers-color-scheme: dark) {\n  .ccm-header-shell {\n    --ccm-header-bg: #1a1a1a;\n    --ccm-header-text: #ebebeb;\n    --ccm-header-subtext: #a6a6a6;\n    --ccm-header-icon: #ebebeb;\n    --ccm-header-border: rgba(235, 235, 235, 15%);\n    --ccm-header-hover: rgba(235, 235, 235, 8%);\n  }\n}\n\n.ccm-header-shell [hidden] {\n  display: none !important;\n}\n\n.ccm-header-shell button {\n  font: inherit;\n  color: inherit;\n  cursor: pointer;\n  border: 0;\n  background: none;\n  box-sizing: border-box;\n}\n\n.ccm-header-shell button:focus-visible {\n  outline: 2px solid #1456f0;\n  outline-offset: 2px;\n}\n\n.ccm-header-shell svg {\n  width: 18px;\n  height: 18px;\n  fill: none;\n  stroke: currentcolor;\n  stroke-width: 1.7;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.ccm-header {\n  height: 64px;\n  box-sizing: border-box;\n  border-bottom: 0.5px solid var(--ccm-header-border);\n  background: var(--ccm-header-bg);\n  pointer-events: auto;\n  transform: translateY(0);\n  opacity: 1;\n  visibility: visible;\n  transition:\n    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),\n    visibility 0s linear 0s;\n}\n\n.ccm-header-shell[data-header-collapsed] .ccm-header,\n.ccm-header-shell .ccm-header[hidden] {\n  display: block !important;\n  transform: translateY(-100%);\n  opacity: 1;\n  visibility: hidden;\n  pointer-events: none;\n  transition:\n    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),\n    visibility 0s linear 240ms;\n}\n\n.ccm-header-shell[data-header-ssr][data-header-collapsed] .ccm-header,\n.ccm-header-shell[data-header-ssr] .ccm-header[hidden] {\n  display: grid !important;\n}\n\n.ccm-header-shell[data-header-no-transition] .ccm-header {\n  transition: none !important;\n}\n\n.ccm-header-shell:not([data-header-collapsed]) ~ #ccm-comment-root {\n  top: 64px;\n  height: calc(100% - 64px);\n}\n\n.ccm-header-shell[data-header-collapsed] ~ #ccm-comment-root {\n  top: 0;\n  height: 100%;\n}\n\n.ccm-header-main {\n  height: 40px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 4px 20px 0;\n  box-sizing: border-box;\n}\n\n.ccm-header-title-group {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.ccm-header-title {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-weight: 500;\n}\n\n.ccm-header-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.ccm-header-icon-button {\n  width: 32px;\n  height: 32px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: 6px;\n}\n\n.ccm-header-icon-button svg {\n  fill: currentcolor;\n  stroke: none;\n}\n\n.ccm-header-icon-button:hover {\n  background: var(--ccm-header-hover);\n}\n\n.ccm-header-details {\n  padding: 0 20px;\n  height: 23px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: 12px;\n  color: var(--ccm-header-subtext);\n}\n\n.ccm-header-restore {\n  position: fixed;\n  top: 0;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 50px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 0 0 8px 8px;\n  background: var(--ccm-header-bg) !important;\n  color: var(--ccm-header-icon);\n  border: 0.5px solid var(--ccm-header-border) !important;\n  border-top: 0 !important;\n  box-shadow: var(--ccm-header-shadow);\n  pointer-events: auto;\n}\n\n.ccm-header-restore svg {\n  width: 12px;\n  height: 12px;\n  fill: currentcolor;\n  stroke: none;\n}\n\n.ccm-header-watermark {\n  position: fixed;\n  bottom: 20px;\n  right: 20px;\n  height: 24px;\n  border-radius: 6px;\n  display: flex;\n  align-items: center;\n  background: rgba(77, 77, 77, 70%);\n  color: #fff;\n  pointer-events: auto;\n  box-shadow: none;\n}\n\n.ccm-header-watermark-brand {\n  display: flex;\n  align-items: center;\n  padding: 0 8px;\n  height: 24px;\n  color: #fff;\n  white-space: nowrap;\n  font-size: 12px !important;\n  font-weight: 400;\n  line-height: 12px;\n}\n\n.ccm-header-watermark-brand img {\n  display: block;\n  width: auto;\n  height: 12px;\n  max-width: none;\n}\n\n.ccm-header-shell[data-header-ssr] {\n  --ccm-header-sk-base: rgba(31, 35, 41, 7%);\n  --ccm-header-sk-highlight: rgba(31, 35, 41, 13%);\n}\n\n@media (prefers-color-scheme: dark) {\n  .ccm-header-shell[data-header-ssr] {\n    --ccm-header-sk-base: rgba(235, 235, 235, 9%);\n    --ccm-header-sk-highlight: rgba(235, 235, 235, 16%);\n  }\n}\n\n.ccm-header-shell[data-header-ssr][data-theme='dark'] {\n  --ccm-header-bg: #1a1a1a;\n  --ccm-header-text: #ebebeb;\n  --ccm-header-subtext: #a6a6a6;\n  --ccm-header-icon: #ebebeb;\n  --ccm-header-border: rgba(235, 235, 235, 15%);\n  --ccm-header-hover: rgba(235, 235, 235, 8%);\n  --ccm-header-sk-base: rgba(235, 235, 235, 9%);\n  --ccm-header-sk-highlight: rgba(235, 235, 235, 16%);\n}\n\n.ccm-header-shell[data-header-ssr][data-theme='light'] {\n  --ccm-header-bg: #fff;\n  --ccm-header-text: #1f2329;\n  --ccm-header-subtext: #646a73;\n  --ccm-header-icon: #8f959e;\n  --ccm-header-border: #dee0e3;\n  --ccm-header-hover: rgba(31, 35, 41, 8%);\n  --ccm-header-sk-base: rgba(31, 35, 41, 7%);\n  --ccm-header-sk-highlight: rgba(31, 35, 41, 13%);\n}\n\n.ccm-header-shell[data-header-handing-off],\n.ccm-header-shell[data-header-handing-off] * {\n  pointer-events: none !important;\n}\n\n@keyframes ccm-header-sk-shimmer {\n  0% {\n    background-position: 100% 0;\n  }\n\n  100% {\n    background-position: -100% 0;\n  }\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  grid-template-rows: 26px 18px;\n  align-items: center;\n  gap: 4px 12px;\n  padding: 8px 20px;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header {\n  grid-template-columns: auto minmax(0, 1fr) auto;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-main {\n  display: contents;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-skeleton-home {\n  display: none;\n  align-items: center;\n  gap: 12px;\n  grid-column: 1;\n  grid-row: 1 / 3;\n  align-self: center;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-skeleton-home {\n  display: flex;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-title-group {\n  grid-column: 1;\n  grid-row: 1;\n  overflow: hidden;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-title-group {\n  grid-column: 2;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-title {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-details {\n  grid-column: 1;\n  grid-row: 2;\n  height: auto;\n  padding: 0;\n  gap: 10px;\n  min-width: 0;\n  overflow: hidden;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-details {\n  grid-column: 2;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-actions {\n  grid-column: 2;\n  grid-row: 1 / 3;\n  align-self: center;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-actions {\n  grid-column: 3;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-icon-button {\n  width: 28px;\n  height: 28px;\n  color: var(--ccm-header-subtext);\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk {\n  display: inline-block;\n  flex-shrink: 0;\n  border-radius: 4px;\n  background: linear-gradient(\n    90deg,\n    var(--ccm-header-sk-base) 25%,\n    var(--ccm-header-sk-highlight) 50%,\n    var(--ccm-header-sk-base) 75%\n  );\n  background-size: 200% 100%;\n  animation: ccm-header-sk-shimmer 1.4s ease-in-out infinite;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-home {\n  width: 24px;\n  height: 24px;\n  border-radius: 6px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-tenant {\n  width: 60px;\n  height: 14px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-title {\n  width: 168px;\n  max-width: 36vw;\n  height: 16px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-mini {\n  width: 16px;\n  height: 16px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-sm {\n  width: 54px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-md {\n  width: 112px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-lg {\n  width: 152px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-divider {\n  display: inline-block;\n  flex-shrink: 0;\n  width: 1px;\n  height: 16px;\n  background: var(--ccm-header-border);\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-feishu-only {\n  display: none;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-sk-feishu-only {\n  display: inline-block;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ccm-header,\n  .ccm-header-shell[data-header-collapsed] .ccm-header,\n  .ccm-header-shell .ccm-header[hidden],\n  .ccm-header-shell[data-header-ssr] .ccm-header-sk {\n    transition: none;\n    animation: none;\n  }\n}\n\n@media (max-width: 768px) {\n  .ccm-header-shell[data-header-ssr] .ccm-header {\n    padding: 8px 12px;\n  }\n\n  .ccm-header-shell[data-header-ssr] .ccm-header-sk-hide-compact {\n    display: none !important;\n  }\n}\n","markup":"\u003cdiv class=\"ccm-header-shell\" data-header-collapsed data-header-ssr>\u003cheader class=\"ccm-header\" aria-busy=\"true\">\u003cdiv class=\"ccm-header-main\">\u003cdiv class=\"ccm-header-skeleton-home\" aria-hidden=\"true\">\u003cspan class=\"ccm-header-sk ccm-header-sk-home\">\u003c/span>\u003cspan class=\"ccm-header-sk-divider\">\u003c/span>\u003c/div>\u003cdiv class=\"ccm-header-title-group\">\u003cspan class=\"ccm-header-title\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-tenant\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-title\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-mini\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-mini ccm-header-sk-feishu-only\" aria-hidden=\"true\">\u003c/span>\u003c/div>\u003cnav class=\"ccm-header-actions\">\u003c/nav>\u003c/div>\u003cdiv class=\"ccm-header-details\" aria-hidden=\"true\">\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-sm\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-md\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-lg ccm-header-sk-hide-compact\">\u003c/span>\u003c/div>\u003c/header>\u003cbutton type=\"button\" class=\"ccm-header-restore\" data-header-restore>\u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M2.293 7.707a1 1 0 0 1 1.414 0L12 16l8.293-8.293a1 1 0 1 1 1.414 1.414l-8.293 8.293a2 2 0 0 1-2.828 0L2.293 9.121a1 1 0 0 1 0-1.414Z\">\u003c/path>\u003c/svg>\u003c/button>\u003cdiv class=\"ccm-header-watermark\">\u003cspan class=\"ccm-header-watermark-brand\">\u003c/span>\u003c/div>\u003c/div>","wording":{"webpage":["网页","Webpage"],"fullScreen":["全屏","Full screen"],"restore":["显示工具栏","Show toolbar"],"watermark":["豆包 AI 生成","Generated by Doubao AI"]},"watermarkImage":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Doubao_watermark_aigc.svg"},{"src":"https://comment.doubao.link/iframe","origin":"https://comment.doubao.link","title":"私人刷题助手","collapsed":true,"surface":"doubao"});</script><base href="/app/app_17kyp3hux5r/"><script src="https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/browser.cn.js" crossorigin="anonymous"></script><script>if(window.Slardar){Slardar("context.merge",{app_id:"app_17kyp3hux5r",user_id:"",tenant_id:"6243847202",app_type:"9",arch_type:"4"});Slardar("init",{bid:"flow_web",env:"cn-release-production-samantha"});Slardar("start")}</script><script>(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date})(window,"collectEvent");var s=document.createElement("script");s.src="https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/collect.js";s.crossOrigin="anonymous";s.async=true;s.onerror=function(){console.warn("Failed to load Tea script")};document.head.appendChild(s)</script><script>window.appId="app_17kyp3hux5r";window.userId="";window.tenantId="6243847202";window.csrfToken="";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.doubao.link";globalThis.CLIENT_BASE_PATH="/app/app_17kyp3hux5r";globalThis.ENVIRONMENT="online"</script><script>"use strict";var MiaodaRuntime=(()=>{var Ne=Object.create;var M=Object.defineProperty;var Fe=Object.getOwnPropertyDescriptor;var He=Object.getOwnPropertyNames;var xe=Object.getPrototypeOf,Oe=Object.prototype.hasOwnProperty;var D=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),G=(t,e)=>{for(var o in e)M(t,o,{get:e[o],enumerable:!0})},Q=(t,e,o,h)=>{if(e&&typeof e=="object"||typeof e=="function")for(let l of He(e))!Oe.call(t,l)&&l!==o&&M(t,l,{get:()=>e[l],enumerable:!(h=Fe(e,l))||h.enumerable});return t};var Z=(t,e,o)=>(o=t!=null?Ne(xe(t)):{},Q(e||!t||!t.__esModule?M(o,"default",{value:t,enumerable:!0}):o,t)),De=t=>Q(M({},"__esModule",{value:!0}),t);var ee=D((Y,B)=>{"use strict";(function(t){"use strict";function e(n,m){var r=(n&65535)+(m&65535),I=(n>>16)+(m>>16)+(r>>16);return I<<16|r&65535}function o(n,m){return n<<m|n>>>32-m}function h(n,m,r,I,k,S){return e(o(e(e(m,n),e(I,S)),k),r)}function l(n,m,r,I,k,S,E){return h(m&r|~m&I,n,m,k,S,E)}function p(n,m,r,I,k,S,E){return h(m&I|r&~I,n,m,k,S,E)}function f(n,m,r,I,k,S,E){return h(m^r^I,n,m,k,S,E)}function g(n,m,r,I,k,S,E){return h(r^(m|~I),n,m,k,S,E)}function v(n,m){n[m>>5]|=128<<m%32,n[(m+64>>>9<<4)+14]=m;var r,I,k,S,E,c=1732584193,s=-271733879,d=-1732584194,a=271733878;for(r=0;r<n.length;r+=16)I=c,k=s,S=d,E=a,c=l(c,s,d,a,n[r],7,-680876936),a=l(a,c,s,d,n[r+1],12,-389564586),d=l(d,a,c,s,n[r+2],17,606105819),s=l(s,d,a,c,n[r+3],22,-1044525330),c=l(c,s,d,a,n[r+4],7,-176418897),a=l(a,c,s,d,n[r+5],12,1200080426),d=l(d,a,c,s,n[r+6],17,-1473231341),s=l(s,d,a,c,n[r+7],22,-45705983),c=l(c,s,d,a,n[r+8],7,1770035416),a=l(a,c,s,d,n[r+9],12,-1958414417),d=l(d,a,c,s,n[r+10],17,-42063),s=l(s,d,a,c,n[r+11],22,-1990404162),c=l(c,s,d,a,n[r+12],7,1804603682),a=l(a,c,s,d,n[r+13],12,-40341101),d=l(d,a,c,s,n[r+14],17,-1502002290),s=l(s,d,a,c,n[r+15],22,1236535329),c=p(c,s,d,a,n[r+1],5,-165796510),a=p(a,c,s,d,n[r+6],9,-1069501632),d=p(d,a,c,s,n[r+11],14,643717713),s=p(s,d,a,c,n[r],20,-373897302),c=p(c,s,d,a,n[r+5],5,-701558691),a=p(a,c,s,d,n[r+10],9,38016083),d=p(d,a,c,s,n[r+15],14,-660478335),s=p(s,d,a,c,n[r+4],20,-405537848),c=p(c,s,d,a,n[r+9],5,568446438),a=p(a,c,s,d,n[r+14],9,-1019803690),d=p(d,a,c,s,n[r+3],14,-187363961),s=p(s,d,a,c,n[r+8],20,1163531501),c=p(c,s,d,a,n[r+13],5,-1444681467),a=p(a,c,s,d,n[r+2],9,-51403784),d=p(d,a,c,s,n[r+7],14,1735328473),s=p(s,d,a,c,n[r+12],20,-1926607734),c=f(c,s,d,a,n[r+5],4,-378558),a=f(a,c,s,d,n[r+8],11,-2022574463),d=f(d,a,c,s,n[r+11],16,1839030562),s=f(s,d,a,c,n[r+14],23,-35309556),c=f(c,s,d,a,n[r+1],4,-1530992060),a=f(a,c,s,d,n[r+4],11,1272893353),d=f(d,a,c,s,n[r+7],16,-155497632),s=f(s,d,a,c,n[r+10],23,-1094730640),c=f(c,s,d,a,n[r+13],4,681279174),a=f(a,c,s,d,n[r],11,-358537222),d=f(d,a,c,s,n[r+3],16,-722521979),s=f(s,d,a,c,n[r+6],23,76029189),c=f(c,s,d,a,n[r+9],4,-640364487),a=f(a,c,s,d,n[r+12],11,-421815835),d=f(d,a,c,s,n[r+15],16,530742520),s=f(s,d,a,c,n[r+2],23,-995338651),c=g(c,s,d,a,n[r],6,-198630844),a=g(a,c,s,d,n[r+7],10,1126891415),d=g(d,a,c,s,n[r+14],15,-1416354905),s=g(s,d,a,c,n[r+5],21,-57434055),c=g(c,s,d,a,n[r+12],6,1700485571),a=g(a,c,s,d,n[r+3],10,-1894986606),d=g(d,a,c,s,n[r+10],15,-1051523),s=g(s,d,a,c,n[r+1],21,-2054922799),c=g(c,s,d,a,n[r+8],6,1873313359),a=g(a,c,s,d,n[r+15],10,-30611744),d=g(d,a,c,s,n[r+6],15,-1560198380),s=g(s,d,a,c,n[r+13],21,1309151649),c=g(c,s,d,a,n[r+4],6,-145523070),a=g(a,c,s,d,n[r+11],10,-1120210379),d=g(d,a,c,s,n[r+2],15,718787259),s=g(s,d,a,c,n[r+9],21,-343485551),c=e(c,I),s=e(s,k),d=e(d,S),a=e(a,E);return[c,s,d,a]}function L(n){var m,r="",I=n.length*32;for(m=0;m<I;m+=8)r+=String.fromCharCode(n[m>>5]>>>m%32&255);return r}function w(n){var m,r=[];for(r[(n.length>>2)-1]=void 0,m=0;m<r.length;m+=1)r[m]=0;var I=n.length*8;for(m=0;m<I;m+=8)r[m>>5]|=(n.charCodeAt(m/8)&255)<<m%32;return r}function C(n){return L(v(w(n),n.length*8))}function T(n,m){var r,I=w(n),k=[],S=[],E;for(k[15]=S[15]=void 0,I.length>16&&(I=v(I,n.length*8)),r=0;r<16;r+=1)k[r]=I[r]^909522486,S[r]=I[r]^1549556828;return E=v(k.concat(w(m)),512+m.length*8),L(v(S.concat(E),640))}function _(n){var m="0123456789abcdef",r="",I,k;for(k=0;k<n.length;k+=1)I=n.charCodeAt(k),r+=m.charAt(I>>>4&15)+m.charAt(I&15);return r}function R(n){return unescape(encodeURIComponent(n))}function i(n){return C(R(n))}function u(n){return _(i(n))}function b(n,m){return T(R(n),R(m))}function y(n,m){return _(b(n,m))}function P(n,m,r){return m?r?b(m,n):y(m,n):r?i(n):u(n)}typeof define=="function"&&define.amd?define(function(){return P}):typeof B=="object"&&B.exports?B.exports=P:t.md5=P})(Y)});var ne=D((N,te)=>{"use strict";(function(t,e){typeof N=="object"?te.exports=N=e():typeof define=="function"&&define.amd?define([],e):t.CryptoJS=e()})(N,function(){var t=t||(function(e,o){var h=Object.create||(function(){function i(){}return function(u){var b;return i.prototype=u,b=new i,i.prototype=null,b}})(),l={},p=l.lib={},f=p.Base=(function(){return{extend:function(i){var u=h(this);return i&&u.mixIn(i),(!u.hasOwnProperty("init")||this.init===u.init)&&(u.init=function(){u.$super.init.apply(this,arguments)}),u.init.prototype=u,u.$super=this,u},create:function(){var i=this.extend();return i.init.apply(i,arguments),i},init:function(){},mixIn:function(i){for(var u in i)i.hasOwnProperty(u)&&(this[u]=i[u]);i.hasOwnProperty("toString")&&(this.toString=i.toString)},clone:function(){return this.init.prototype.extend(this)}}})(),g=p.WordArray=f.extend({init:function(i,u){i=this.words=i||[],u!=o?this.sigBytes=u:this.sigBytes=i.length*4},toString:function(i){return(i||L).stringify(this)},concat:function(i){var u=this.words,b=i.words,y=this.sigBytes,P=i.sigBytes;if(this.clamp(),y%4)for(var n=0;n<P;n++){var m=b[n>>>2]>>>24-n%4*8&255;u[y+n>>>2]|=m<<24-(y+n)%4*8}else for(var n=0;n<P;n+=4)u[y+n>>>2]=b[n>>>2];return this.sigBytes+=P,this},clamp:function(){var i=this.words,u=this.sigBytes;i[u>>>2]&=4294967295<<32-u%4*8,i.length=e.ceil(u/4)},clone:function(){var i=f.clone.call(this);return i.words=this.words.slice(0),i},random:function(i){for(var u=[],b=(function(r){var r=r,I=987654321,k=4294967295;return function(){I=36969*(I&65535)+(I>>16)&k,r=18e3*(r&65535)+(r>>16)&k;var S=(I<<16)+r&k;return S/=4294967296,S+=.5,S*(e.random()>.5?1:-1)}}),y=0,P;y<i;y+=4){var n=b((P||e.random())*4294967296);P=n()*987654071,u.push(n()*4294967296|0)}return new g.init(u,i)}}),v=l.enc={},L=v.Hex={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push((n>>>4).toString(16)),y.push((n&15).toString(16))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y+=2)b[y>>>3]|=parseInt(i.substr(y,2),16)<<24-y%8*4;return new g.init(b,u/2)}},w=v.Latin1={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push(String.fromCharCode(n))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y++)b[y>>>2]|=(i.charCodeAt(y)&255)<<24-y%4*8;return new g.init(b,u)}},C=v.Utf8={stringify:function(i){try{return decodeURIComponent(escape(w.stringify(i)))}catch{throw new Error("Malformed UTF-8 data")}},parse:function(i){return w.parse(unescape(encodeURIComponent(i)))}},T=p.BufferedBlockAlgorithm=f.extend({reset:function(){this._data=new g.init,this._nDataBytes=0},_append:function(i){typeof i=="string"&&(i=C.parse(i)),this._data.concat(i),this._nDataBytes+=i.sigBytes},_process:function(i){var u=this._data,b=u.words,y=u.sigBytes,P=this.blockSize,n=P*4,m=y/n;i?m=e.ceil(m):m=e.max((m|0)-this._minBufferSize,0);var r=m*P,I=e.min(r*4,y);if(r){for(var k=0;k<r;k+=P)this._doProcessBlock(b,k);var S=b.splice(0,r);u.sigBytes-=I}return new g.init(S,I)},clone:function(){var i=f.clone.call(this);return i._data=this._data.clone(),i},_minBufferSize:0}),_=p.Hasher=T.extend({cfg:f.extend(),init:function(i){this.cfg=this.cfg.extend(i),this.reset()},reset:function(){T.reset.call(this),this._doReset()},update:function(i){return this._append(i),this._process(),this},finalize:function(i){i&&this._append(i);var u=this._doFinalize();return u},blockSize:512/32,_createHelper:function(i){return function(u,b){return new i.init(b).finalize(u)}},_createHmacHelper:function(i){return function(u,b){return new R.HMAC.init(i,b).finalize(u)}}}),R=l.algo={};return l})(Math);return t})});var oe=D((F,re)=>{"use strict";(function(t,e){typeof F=="object"?re.exports=F=e(ne()):typeof define=="function"&&define.amd?define(["./core"],e):e(t.CryptoJS)})(F,function(t){return(function(){var e=t,o=e.lib,h=o.WordArray,l=o.Hasher,p=e.algo,f=[],g=p.SHA1=l.extend({_doReset:function(){this._hash=new h.init([1732584193,4023233417,2562383102,271733878,3285377520])},_doProcessBlock:function(v,L){for(var w=this._hash.words,C=w[0],T=w[1],_=w[2],R=w[3],i=w[4],u=0;u<80;u++){if(u<16)f[u]=v[L+u]|0;else{var b=f[u-3]^f[u-8]^f[u-14]^f[u-16];f[u]=b<<1|b>>>31}var y=(C<<5|C>>>27)+i+f[u];u<20?y+=(T&_|~T&R)+1518500249:u<40?y+=(T^_^R)+1859775393:u<60?y+=(T&_|T&R|_&R)-1894007588:y+=(T^_^R)-899497514,i=R,R=_,_=T<<30|T>>>2,T=C,C=y}w[0]=w[0]+C|0,w[1]=w[1]+T|0,w[2]=w[2]+_|0,w[3]=w[3]+R|0,w[4]=w[4]+i|0},_doFinalize:function(){var v=this._data,L=v.words,w=this._nDataBytes*8,C=v.sigBytes*8;return L[C>>>5]|=128<<24-C%32,L[(C+64>>>9<<4)+14]=Math.floor(w/4294967296),L[(C+64>>>9<<4)+15]=w,v.sigBytes=L.length*4,this._process(),this._hash},clone:function(){var v=l.clone.call(this);return v._hash=this._hash.clone(),v}});e.SHA1=l._createHelper(g),e.HmacSHA1=l._createHmacHelper(g)})(),t.SHA1})});var wt={};G(wt,{TrackKey:()=>V,comments:()=>O,name:()=>vt,reportTeaEvent:()=>j,version:()=>gt});var ue=Z(ee(),1),fe=Z(oe(),1);function A(){return window.appId||null}function U(){var o;let t="suda-csrf-token",e=document.cookie.split("; ");for(let h of e){let[l,p]=h.split("=");if(l===t)return decodeURIComponent(p)}return(o=window.csrfToken)!=null?o:null}function $(){let t=globalThis.CLIENT_BASE_PATH||"/";return/^\/app\/[^/]/.test(t)}function ie(){switch(globalThis.ENVIRONMENT){case"gray":return"PRE";case"online":return"ONLINE";default:return"BOE"}}function se(){return window.appEnv!=null?window.appEnv==="runtime":!0}function ae(){let t=navigator.userAgent,e=/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(t),o=/iPad|Tab|Tablet/i.test(t)&&navigator.maxTouchPoints>1;return e||o}async function ce(){var h;let t=A();if(!t)return{code:1,msg:"appId is required",data:{}};let e=$()?`/app/${t}/__runtime__/api/v1/studio/lark/user_info`:`/spark/b/${t}/lark/user_info`;return await(await fetch(e,{headers:{"X-Suda-Csrf-Token":(h=U())!=null?h:""}})).json()}var V={VIEW:"aily_agent_artifact_page_view"},Ue="08a441",$e="42b91e";function de(t){let e=String(t);return(0,fe.default)(Ue+(0,ue.default)(e+$e)).toString()}var W=!1;async function We(){var p,f,g,v;let{data:t}=await ce(),{tenantID:e,userID:o}=t||{},h=o&&o!=="0"?de(o):void 0,l=e&&e!=="0"?de(e):void 0;(p=window.collectEvent)==null||p.call(window,"init",{app_id:788827,channel:"cn",disable_auto_pv:!1,enable_ab_test:!1,enable_debug:!1,enable_stay_duration:!0,reportTime:1e3}),(g=window.collectEvent)==null||g.call(window,"config",{user_unique_id:h,device_type:ae()?"mobile":"pc",evtParams:{open_from:(f=new URLSearchParams(window.location.search).get("open-from"))!=null?f:void 0,env:ie(),user_id:h,tenant_id:l}}),W=!0,(v=window.collectEvent)==null||v.call(window,"start")}async function j({trackKey:t,trackParams:e={}}){var o;try{W||(W=!0,await We()),(o=window.collectEvent)==null||o.call(window,t,e)}catch(h){console.error(h)}}function le(){return j({trackKey:V.VIEW,trackParams:{artifact_uid:A(),agent_id:"agent_miaoda",url:window.location.href}})}function pe(){if(typeof crypto!="undefined"&&crypto.getRandomValues){let e=new Uint8Array(8);return crypto.getRandomValues(e),Array.from(e).map(o=>o.toString(16).padStart(2,"0")).join("")}let t="";for(let e=0;e<16;e++)t+=Math.floor(Math.random()*16).toString(16);return t}var me="x_sdk_device_id";function Ve(){try{let t=localStorage.getItem(me);return t||(t=pe(),localStorage.setItem(me,t)),t}catch{return pe()}}function je(){let t=typeof navigator!="undefined"?navigator.userAgent:"";return t&&(/Android/i.test(t)&&/Mobile/i.test(t)||/iPhone|iPod/i.test(t)||/BlackBerry|IEMobile|Opera Mini/i.test(t))?"mobile":"desktop"}var ze="pageSessionID";function Je(){try{return new URLSearchParams(window.location.search).get(ze)||""}catch{return""}}function Xe(t={}){let e=t.pvId||Je();return{app_id:window.appId||"",tenant_id:window.tenantId||"",user_id:window.userId||"",did:Ve(),module:"app_web",app_env:"runtime",source_type:"user",device_type:je(),release_commit_id:window.__RELEASE_COMMIT_ID__||"",...e?{pv_id:e}:{}}}function he(t){let e=Math.round(t);if(!Number.isFinite(e))throw new RangeError(`toNanoString: \u975E\u6CD5\u65F6\u95F4\u6233 ${t}`);return typeof BigInt!="function"?e===0?"0":`${e}000000`:String(BigInt(e)*BigInt(1e6))}var Ke="1.0.2";function qe(t,e){let o=Xe(e),h=he(Date.now());return{metricsData:{resource:{attributes:{sdk_version:Ke,sdk_lang:"javascript",sdk_type:"client-frontend"}},metrics:[{name:"apaas_internal_metrics_pv_uv",description:"Count of page views",unit:"",scopeName:"apaas_internal_metrics_pv_uv",sum:{aggregationTemporality:1,isMonotonic:!0,dataPoints:t.map(l=>({attributes:{...o,url:l.url,path:l.path,referrer:l.referrer},startTimeUnixNano:he(l.timestampMs),timeUnixNano:h,asDouble:1}))}}]}}}function Ge(t,e,o={},h){if(e.length===0)return;let l;try{l=JSON.stringify(qe(e,h))}catch{return}try{fetch(t,{method:"POST",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":window.csrfToken||"",...o},body:l,keepalive:!0}).catch(()=>{})}catch{}}var z="__APAAS_PV_TRACKER_STARTED__";function Qe(){try{let t=window;return t[z]?!1:(t[z]=!0,!0)}catch{return!0}}function ge(){try{window[z]=!1}catch{}}var Ze=class ve{constructor(){this.started=!1,this.disposers=[],this.holdsPvReporting=!1,this.buffer=[]}static get instance(){return this._instance||(this._instance=new ve),this._instance}start(e){var o;if(!this.started&&Qe()){this.holdsPvReporting=!0,this.config=e,this.started=!0;try{this.listenRouteChanges(),this.registerLifecycleListeners();let h=(o=e.flushIntervalMs)!=null?o:1e4;this.flushTimer=setInterval(()=>this.flush(),h)}catch(h){throw this.started=!1,this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.holdsPvReporting=!1,ge(),h}}}shutdown(){this.flush(),this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.firstFlushTimer&&(clearTimeout(this.firstFlushTimer),this.firstFlushTimer=void 0),this.started=!1;for(let e of this.disposers.splice(0))try{e()}catch{}this.holdsPvReporting&&(this.holdsPvReporting=!1,ge())}pageKey(){let{origin:e,pathname:o,search:h}=window.location;return`${e}${o}${h}`}scheduleFirstFlush(){var e;let o=(e=this.config)==null?void 0:e.firstFlushDelayMs;o==null||this.firstFlushTimer||(this.firstFlushTimer=setTimeout(()=>this.flush(),o))}recordPv(){let e=this.pageKey();this.lastKey!==e&&(this.lastKey=e,this.buffer.push({url:window.location.href,path:window.location.pathname,referrer:document.referrer,timestampMs:Date.now()}),this.scheduleFirstFlush())}flush(){if(!this.config||this.buffer.length===0)return;let e=this.buffer.splice(0);Ge(this.config.collectorUrl,e,this.config.headers,{pvId:this.config.pvId})}listenRouteChanges(){this.recordPv();let e=()=>this.recordPv();window.addEventListener("popstate",e),this.disposers.push(()=>window.removeEventListener("popstate",e)),this.patchHistory("pushState"),this.patchHistory("replaceState")}patchHistory(e){let o=history[e],h=()=>this.recordPv();history[e]=function(...l){let p=o.apply(this,l);return h(),p},this.disposers.push(()=>{history[e]=o})}registerLifecycleListeners(){let e=()=>{document.visibilityState==="hidden"&&this.flush()};document.addEventListener("visibilitychange",e),this.disposers.push(()=>document.removeEventListener("visibilitychange",e));let o=()=>this.flush();window.addEventListener("pagehide",o),this.disposers.push(()=>window.removeEventListener("pagehide",o))}},we=Ze.instance;function ye(){var o;let t=(o=A())!=null?o:"",e=$()?`/app/${t}/__runtime__/api/v1/observability/metrics/collect`:`/spark/app/${t}/runtime/api/v1/observability/metrics/collect`;we.start({collectorUrl:e})}var Ye=/\bLark\//i;function _e(){var e,o,h,l;let t=window;return typeof((h=(o=(e=t.webkit)==null?void 0:e.messageHandlers)==null?void 0:o.invokeNative)==null?void 0:h.postMessage)=="function"||typeof((l=t.Lark_Bridge)==null?void 0:l.invokeNative)=="function"?!0:Ye.test(navigator.userAgent)}function be({messageIds:t,token:e,docType:o=113}){var g,v;if(t.length===0||!e)return!1;let h={apiName:"markMiaodaFeedMessagesRead",data:{__v2__:!0,messageIds:t.map(String),token:e,docType:o}},l=window,p=(v=(g=l.webkit)==null?void 0:g.messageHandlers)==null?void 0:v.invokeNative;if(p!=null&&p.postMessage)return p.postMessage(h),!0;let f=l.Lark_Bridge;return f!=null&&f.invokeNative?(f.invokeNative(JSON.stringify(h)),!0):!1}var et=113,tt="/app/",nt="/__runtime__/api/v1/devops/read_lark_messages";function rt(t){if(!t||typeof t!="object")return[];let{data:e}=t;return Array.isArray(e)?e.map(String):e&&Array.isArray(e.message_ids)?e.message_ids.map(String):[]}var Ie=!1;async function ot(t){var h;let e=await fetch(`${tt}${t}${nt}`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":(h=U())!=null?h:""}});if(!e.ok)return[];let o=await e.json();return rt(o)}async function Se(){if(Ie||!_e())return;Ie=!0;let t=A();if(t)try{let e=await ot(t);if(!e.length)return;be({messageIds:e,token:t,docType:et})}catch{}}function Ee(){let t="inspector-id";document.addEventListener("DOMContentLoaded",()=>{let e=window.Babel;if(!e||!e.registerPlugin)return;let o=null,h=()=>{let p={},f=0;return document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach(g=>{let v=g.getAttribute("src");if(v){let L=v.split("?")[0],w=L.split("/").pop()||L;p[w]=w in p?"":L}else{f++;let L=f===1?"Inline Babel script":`Inline Babel script (${f})`;p[L]=g.getAttribute("data-filename")||`inline-${f-1}`}}),p};e.availablePlugins&&delete e.availablePlugins[t],e.registerPlugin(t,({types:p})=>({visitor:{JSXOpeningElement(f,g){let v=f.node;if(v.name&&v.name.type==="JSXMemberExpression")return;for(let y=0;y<v.attributes.length;y++){let P=v.attributes[y];if(P.type==="JSXAttribute"&&P.name&&P.name.name==="data-inspector-id")return}let L=g.file&&g.file.opts&&g.file.opts.filename||"?";o===null&&(o=h());let w=L.split("?")[0],C=w.split("/").pop()||w,T=o[L]||o[C]||w.replace(/^\/?[a-z][a-z0-9+.-]*:\/{1,2}[^/]+/i,"").replace(/^\/+/,"")||L,_=v.loc&&v.loc.start,R=_?_.line:0,i=_?_.column+1:0,u=v.name&&v.name.type==="JSXIdentifier"?v.name.name:T,b=`jsx:${T}:${u}:${R}:${i}`;v.attributes.push(p.jsxAttribute(p.jsxIdentifier("data-inspector-id"),p.stringLiteral(b)))}}}));let l="";try{let p=document.getElementById("__srcmap");if(p&&p.textContent){let f=JSON.parse(p.textContent),g=f==null?void 0:f.file;typeof g=="string"&&(l=g)}}catch{}document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((p,f)=>{let g=p.getAttribute("data-plugins")||"";if(g.indexOf(t)<0&&p.setAttribute("data-plugins",g?`${g},${t}`:t),!p.hasAttribute("data-filename")){let v=l?`${l}#inline-${f}`:`inline-${f}`;p.setAttribute("data-filename",p.getAttribute("src")||v)}})})}var O={};G(O,{destroy:()=>ut,init:()=>X,version:()=>dt});var it=new Set(["https://comment.feishuapp.cn","https://comment.aiforce.cloud","https://comment.doubaoapps.com","https://comment.feishu.link","https://comment.feishuapp.com","https://comment.doubaowork.link","https://comment.doubao.link"]);function H(t,e){try{let o=new URL(t.src,document.URL);return!t.isConnected||t.hasAttribute("srcdoc")||!(e?o.origin===e:it.has(o.origin))||o.username||o.password?void 0:o}catch{return}}function x(){try{let t=window.__miaodaCommentIframeOrigin__;if(!t)return;let e=new URL(t);return e.protocol==="https:"&&!e.username&&!e.password&&e.origin===t?t:void 0}catch{return}}var ke="ccm-comment-bootstrap",st=x();function Ce(){return(t,e,o)=>{let h=H(t,st);return h?new Promise((l,p)=>{var C;let f=()=>{clearTimeout(w),window.removeEventListener("message",L),o.removeEventListener("abort",v)},g=T=>{f(),p(T)},v=()=>g(new Error("Comment session destroyed")),L=T=>{let _=T.data;if(T.source!==t.contentWindow||T.origin!==h.origin||(_==null?void 0:_.channel)!==ke||_.version!==1||_.type!=="waiting"||_.bootstrapSource===void 0)return;if(typeof _.bootstrapSource!="string"||!_.bootstrapSource.length||_.bootstrapSource.length>65536||typeof _.bootstrapVersion!="string"||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*)?$/.test(_.bootstrapVersion)||_.bootstrapVersion.length>64||typeof _.buildId!="string"||!_.buildId.length||_.buildId.length>128){g(new Error("Invalid comment bootstrap payload"));return}f();let R=window,i=R.CCMCommentBootstrap,u=document.createElement("script");e&&(u.nonce=e),u.textContent=_.bootstrapSource;try{R.CCMCommentBootstrap=void 0,document.head.appendChild(u);let b=R.CCMCommentBootstrap;if(!b||typeof b.init!="function"||b.version!==_.bootstrapVersion||b.buildId!==_.buildId)throw new Error("Comment bootstrap blocked or version/buildId mismatch");l(b)}catch(b){R.CCMCommentBootstrap=i,p(b)}finally{u.remove()}},w=setTimeout(()=>g(new Error("Comment bootstrap announcement timed out")),15e3);if(window.addEventListener("message",L),o.addEventListener("abort",v,{once:!0}),o.aborted){v();return}(C=t.contentWindow)==null||C.postMessage({channel:ke,version:1,type:"request-bootstrap"},h.origin)}):Promise.reject(new Error("Untrusted comment iframe"))}}function Pe(t){let e;function o(){e==null||e.session.destroy()}function h(l){let{iframe:p}=l;if(!(p instanceof HTMLIFrameElement))throw new Error("A comment iframe is required");if((e==null?void 0:e.iframe)===p)return e.session;o();let f=new AbortController,g,v=new Promise((C,T)=>{let _=()=>{i(),C()},R=()=>{i(),T(new Error("Comment session destroyed"))},i=()=>{document.removeEventListener("DOMContentLoaded",_),f.signal.removeEventListener("abort",R)};f.signal.addEventListener("abort",R,{once:!0}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_,{once:!0}):_()}).then(async()=>{if(f.signal.aborted)throw new Error("Comment session destroyed");let C=await t(l,f.signal);if(g=C,f.signal.aborted)throw C.destroy(),new Error("Comment session destroyed");return C.ready}),L=C=>{C.persisted||w.destroy()},w={ready:v,destroy(){f.abort(),g==null||g.destroy(),window.removeEventListener("pagehide",L),(e==null?void 0:e.session)===w&&(e=void 0)}};return e={iframe:p,session:w},window.addEventListener("pagehide",L),v.catch(()=>w.destroy()),w}return{init:h,destroy:o}}var at=document.currentScript instanceof HTMLScriptElement?document.currentScript.nonce:void 0,Te="__miaodaCommentRuntime__",Re=window,ct=Ce(),Le,J=(Le=Re[Te])!=null?Le:Pe(async(t,e)=>{let o=await ct(t.iframe,t.nonce,e);if(e.aborted)throw new Error("Comment session destroyed");return o.init(t)});Re[Te]=J;var dt="alpha.20261125112151";function X({iframe:t,nonce:e=at}){return J.init({iframe:t,nonce:e})}var ut=J.destroy;function Ae(){let t=()=>{let e=document.getElementById("miaoda-html-comment");if(e instanceof HTMLIFrameElement)try{X({iframe:e}).ready.catch(o=>{console.warn("[MiaodaComments] initialization failed",o)})}catch(o){console.warn("[MiaodaComments] initialization failed",o)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t,{once:!0}):t()}var ft=/^[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+$/,lt=/^app_[a-zA-Z0-9]+$/;function Me(t){return typeof t=="string"&&lt.test(t)?t:""}function pt(t,e){try{let o=new URL(String(t)),h=e?"https://accounts.doubao.com":"https://open.feishu.cn",l=e?"/authorize":"/open-apis/authen/v1/authorize";return o.protocol==="https:"&&!o.username&&!o.password&&o.origin===h&&o.pathname===l?o.href:""}catch{return""}}function mt(t){if(!t||typeof t!="object")return!1;let e=t;return[e.top,e.right,e.bottom,e.left].every(o=>typeof o=="number"&&Number.isFinite(o)&&o>=0)}function ht(t,e={}){var m,r,I,k;let o=H(t,e.trustedOrigin);if(!o)return()=>{};let h=(m=e.location)!=null?m:window.location,l=(r=e.fetch)!=null?r:window.fetch.bind(window),p=(I=e.navigate)!=null?I:(S=>window.location.assign(S)),f=Me((k=e.appId)!=null?k:window.appId),g=document.documentElement,v=g.style.getPropertyValue("overflow"),L=g.style.getPropertyPriority("overflow"),w=!1,C=!1,T=!1,_=!1,R=()=>{var S;(S=t.contentWindow)==null||S.postMessage({type:"ccm-share-init",pageUrl:h.href},o.origin)},i=S=>{S&&!w?(w=!0,g.style.setProperty("overflow","hidden")):!S&&w&&(w=!1,v?g.style.setProperty("overflow",v,L):g.style.removeProperty("overflow"))},u=async()=>{var s;if(C||!f)return;let S=h.hostname.toLowerCase(),E=S.endsWith(".doubao.link"),c=S.endsWith(".feishu.link");if(!(!E&&!c)){C=!0;try{let d=E?`${o.origin}/iframe/login?app_id=${encodeURIComponent(f)}&redirect_uri=${encodeURIComponent(h.href)}`:`/app/${encodeURIComponent(f)}/__runtime__/api/v1/account/login/url?acceptedPolicy=true&redirectURI=${encodeURIComponent(h.href)}`,a=await l(d,{credentials:"include",cache:"no-store"});if(!a.ok)throw new Error("LOGIN_URL_REQUEST_FAILED");let K=await a.json(),q=pt(K.status_code==="0"?(s=K.data)==null?void 0:s.loginURL:void 0,E);if(!q)throw new Error("INVALID_LOGIN_URL");p(q)}catch{C=!1}}},b=()=>{T||!f||(T=!0,p(`/app/${encodeURIComponent(f)}/runtime/page/logout?redirect=${encodeURIComponent(h.href)}`))},y=S=>{if(S.source!==t.contentWindow||S.origin!==o.origin)return;let E=S.data||{};if(E.version===1&&E.type==="ccm-share-login"){u();return}if(E.version===1&&E.type==="ccm-share-logout"){b();return}if(E.type==="ccm-share-ready"){R();return}if(E.type==="ccm-share-clip"){if(E.mode==="none")t.style.clipPath="none";else if(E.mode==="inset"&&mt(E.rect)){let{top:c,right:s,bottom:d,left:a}=E.rect;t.style.clipPath=`inset(${c}px ${s}px ${d}px ${a}px)`}else E.mode==="path"&&typeof E.path=="string"&&ft.test(E.path)&&(t.style.clipPath=`path("${E.path}")`);return}E.type==="ccm-share-scroll-lock"&&typeof E.locked=="boolean"&&i(E.locked)},P=()=>{_||(_=!0,t.removeEventListener("load",R),window.removeEventListener("message",y),window.removeEventListener("pagehide",n),i(!1))},n=S=>{S.persisted||P()};return t.addEventListener("load",R),window.addEventListener("message",y),window.addEventListener("pagehide",n),R(),P}function Be(t={}){let e=Me(window.appId),o=x();if(!e||!o)return()=>{};let h=!1,l=()=>{},p=()=>{if(h)return;let f=document.getElementById("miaoda-html-comment");f instanceof HTMLIFrameElement&&(l=ht(f,{...t,appId:e,trustedOrigin:o}))};return document.readyState==="loading"?document.addEventListener("DOMContentLoaded",p,{once:!0}):p(),()=>{h=!0,document.removeEventListener("DOMContentLoaded",p),l()}}var gt="alpha.20261125112151",vt="@lark-apaas/miaoda-coding-sdk";Ee();Be();se()&&(le(),ye());Se();Ae();return De(wt);})();
-</script><meta property="og:title" content="私人刷题助手"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/11.svg"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/11.svg"><script type="application/json" id="__srcmap">{"gen":"4cac572b","file":"index.html","entries":[]}</script>
-<meta charset="utf-8" data-inspector-id="html:4cac572b:2">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" data-inspector-id="html:4cac572b:3">
-<meta name="theme-color" content="#16233d" data-inspector-id="html:4cac572b:4">
-<meta name="apple-mobile-web-app-capable" content="yes" data-inspector-id="html:4cac572b:5">
-<meta name="mobile-web-app-capable" content="yes" data-inspector-id="html:4cac572b:6">
+</script><meta property="og:title" content="私人刷题助手"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/11.svg"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/11.svg"><script type="application/json" id="__srcmap">{"gen":"3d912c50","file":"index.html","entries":[]}</script>
+<meta charset="utf-8" data-inspector-id="html:3d912c50:2">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" data-inspector-id="html:3d912c50:3">
+<meta name="theme-color" content="#16233d" data-inspector-id="html:3d912c50:4">
+<meta name="apple-mobile-web-app-capable" content="yes" data-inspector-id="html:3d912c50:5">
+<meta name="mobile-web-app-capable" content="yes" data-inspector-id="html:3d912c50:6">
+<meta name="apple-mobile-web-app-status-bar-style" content="default" data-inspector-id="html:3d912c50:7">
+<meta name="apple-mobile-web-app-title" content="Yu行测" data-inspector-id="html:3d912c50:8">
+<meta name="format-detection" content="telephone=no" data-inspector-id="html:3d912c50:9">
+
 <title>Yu行测刷题工具</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -246,14 +250,17 @@
   --card:#fff; --radius:16px;
 }
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;min-height:100dvh}
+@supports (-webkit-touch-callout:none){body{-webkit-overflow-scrolling:touch}}
+button,.ibtn,.tag,.mod,.chap{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.safe-top{padding-top:env(safe-area-inset-top)}
 button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
 input,textarea{font:inherit;color:inherit;outline:none}
 a{color:var(--blue);text-decoration:none}
 .wrap{max-width:920px;margin:0 auto;padding:14px 16px 46px}
 
 /* ---------- 顶栏 ---------- */
-.hd-bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,236,244,.9)}
+.hd-bar{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:40;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,236,244,.9)}
 .hd-in{max-width:920px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px}
 .logo{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:linear-gradient(135deg,#4d86ff,#1f5ae8);box-shadow:0 4px 12px rgba(31,90,232,.28);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
 .brand{min-width:0;overflow:hidden}
@@ -356,7 +363,7 @@ label.btn,label.pill{text-align:center;cursor:pointer}
 .foot{margin:24px 0 0;text-align:center;font-size:11.5px;color:#9aa4b6}
 
 /* ---------- 练习页 ---------- */
-.p-head{position:sticky;top:0;z-index:35;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.p-head{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:35;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .p-head-in{max-width:820px;margin:0 auto;padding:8px 12px 10px;display:flex;align-items:center;gap:8px}
 .p-back{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#4d5a72;flex:0 0 auto}
 .p-back:hover{background:#f1f5fb;color:var(--blue)}
@@ -557,14 +564,14 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
 #miaoda-html-comment{clip-path:inset(0 0 130px 0)!important;pointer-events:none!important}
 </style>
 </head>
-<body data-inspector-id="html:4cac572b:7">
-<div id="app" data-inspector-id="html:4cac572b:8"></div>
+<body data-inspector-id="html:3d912c50:10">
+<div id="app" data-inspector-id="html:3d912c50:11"></div>
 
-<input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden data-inspector-id="html:4cac572b:9">
-<input id="jsonInput" type="file" accept="application/json,.json" hidden data-inspector-id="html:4cac572b:10">
+<input id="pdfInput" type="file" accept="application/pdf,.pdf,image/*" multiple hidden data-inspector-id="html:3d912c50:12">
+<input id="jsonInput" type="file" accept="application/json,.json" hidden data-inspector-id="html:3d912c50:13">
 
-<div id="modalLayer" class="modal-layer" data-inspector-id="html:4cac572b:11"></div>
-<div id="toast" class="toast" data-inspector-id="html:4cac572b:12"></div>
+<div id="modalLayer" class="modal-layer" data-inspector-id="html:3d912c50:14"></div>
+<div id="toast" class="toast" data-inspector-id="html:3d912c50:15"></div>
 
 <script id="pdfWorkerText" type="text/plain">/**
  * @licstart The following is the entire license notice for the
@@ -617,11 +624,18 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
   var LETTERS = 'ABCDEFGH';
 
   function normalizeLine(s) {
-    return (s || '')
-      .replace(/\u00a0/g, ' ')
-      .replace(/\u3000/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    var t = (s || '')
+      .replace(/\u00a0|\u3000/g, ' ')
+      .replace(/[\u200b-\u200d\ufeff]/g, '')
+      /* 全角数字 / 字母 / 全角点号归一：PDF 里“１．Ａ．”这种全角编号很常见，不转会整题漏识别 */
+      .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+      .replace(/\uFF0E/g, '.')
+      .replace(/\uFF5E/g, '~')
+      .replace(/\uFF0D/g, '-')
+      .replace(/\s+/g, ' ');
+    /* PDF 逐字定位 / OCR 常把汉字之间也塞空格：“下 列 说 法 正 确 的 是”，汉字之间的空格无意义，合并掉 */
+    t = t.replace(/([\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '$1');
+    return t.trim();
   }
 
   /* ---------- 1. PDF 文本项 -> 行（支持双栏排版） ---------- */
@@ -747,6 +761,10 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
         if (/^\d+\s*\/\s*\d+$/.test(line)) continue;
         if (/^\d{1,4}$/.test(line)) continue;
         if (/^[—\-=·*~～\s]{3,}$/.test(line)) continue;
+        /* 机构页眉页脚 / 水印广告：短行里出现这些词直接丢，避免混进题干 */
+        if (line.length <= 40 && /^(?:更多(?:资料|课程|内容|真题|题库)|关注.{0,14}(?:公众号|微信)|扫码.{0,8}(?:关注|查看|下载)|客服(?:热线|微信|QQ|电话)|咨询(?:电话|微信|QQ)|加微信|QQ\s*群|内部资料|翻印必究|版权所有|微信公众号)/.test(line)) continue;
+        if (line.length <= 60 && /https?:\/\/|www\.[a-z0-9]/i.test(line)) continue;
+        if (/\uFFFD|\(cid:\d+\)/.test(line)) continue;
         out.push(line);
       }
     }
@@ -922,32 +940,41 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
   }
 
   /* ---------- 4. 题目起始行 ---------- */
+  /* OCR 常把题号 1 认成小写 l / 大写 I / 竖线，行首修一下 */
+  function fixOcrNo(line) {
+    return line.replace(/^([lI|])\s*([.．、)）])\s*/, '1$2 ').replace(/^O\s*([.．、)）])\s*/, '0$1 ');
+  }
   function questionStart(line) {
-    var m = line.match(/^(\d{1,3})\s*[.．、)）]\s*(\S.*)$/);
-    if (!m) {
-      var m2 = line.match(/^第\s*(\d{1,3})\s*题\s*[：:．.、]?\s*(\S.*)$/);
-      if (!m2) {
-        var m3 = line.match(/^[（(]\s*(\d{1,3})\s*[)）]\s*(\S.*)$/);   // （1）题干 这种编号
+    var raw = fixOcrNo(String(line || ''));
+    var no = 0, text = '', sep = '';
+    var m = raw.match(/^(\d{1,3})\s*([.．、)）])(\s*)(\S.*)$/);
+    if (m) {
+      no = parseInt(m[1], 10); sep = m[2]; text = m[4] || '';
+      /* “12.5亿元”这种被句点切开的小数：点号后没空格且紧跟数字+量词，不是题号（“1.2019年…”是题号 1 接年份，不拦） */
+      if (!m[3] && sep === '.' && /^\d{1,2}(?:\.\d{1,2})?\s*(?:亿|万|%|‰|元|人|吨|个|倍|千米|公里|米|平方米|立方米|百分点|℃|次|件|台|辆|家|所|岁)/.test(text)) return null;
+    } else {
+      var m2 = raw.match(/^第\s*(\d{1,3})\s*题\s*[：:．.、]?\s*(\S.*)$/);
+      if (m2) { no = parseInt(m2[1], 10); text = m2[2] || ''; }
+      else {
+        var m3 = raw.match(/^[（(]\s*(\d{1,3})\s*[)）]\s*(\S.*)$/);   // (1)题干 这种编号
         if (!m3) return null;
-        m = m3;
-      } else m = m2;
+        no = parseInt(m3[1], 10); text = m3[2] || '';
+      }
     }
-    var text = m[2] || '';
     if (text.length < 2) return null;
     if (/^[A-H][.．、)）]/.test(text)) return null;
     /* “19.” 后面紧跟“98年…”这种，是被切开的年份，不是题号 */
     if (/^\d{2}/.test(text)) {
-      var joined = parseInt(String(m[1]) + text.slice(0, 2), 10);
+      var joined = parseInt(String(no) + text.slice(0, 2), 10);
       if (joined >= 1900 && joined <= 2099) return null;
     }
     /* 表/图标题（“表1”“图2”）不是题目 */
     if (/^[表图]\s*\d/.test(text) && text.length < 40) return null;
-    // 纯小数（如 "3.5亿元" 被切出的 "5亿元"）留待题号连续性判断处理，这里不直接否决
-    return { no: parseInt(m[1], 10), text: text };
+    return { no: no, text: text };
   }
 
   /* ---------- 5. 答案 / 解析 定位 ---------- */
-  var ANS_LABEL_RE = /(【\s*(?:正确答案|参考答案|答案)\s*】|(?:正确答案|参考答案|答案)\s*[：:]|正确答案\s*(?:是|为)\s*)/g;
+  var ANS_LABEL_RE = /(【\s*(?:正确答案|参考答案|答案)\s*】|[\[［]\s*(?:正确答案|参考答案|答案)\s*[\]］]|(?:正确答案|参考答案|答案)\s*[：:]|正确答案\s*(?:是|为)\s*|(?:本题|故|所以|因此|综上)[，,]?\s*(?:正确)?答案(?:是|为|应选|选)\s*)/g;
   var ANA_LABEL_RE = /(【\s*(?:答案解析|解析|考点|详解|分析|答案详解|思路)\s*】|(?:答案解析|解析|考点|详解|分析|答案详解|思路)\s*[：:])/;
 
   function lettersOf(s) {
@@ -1038,18 +1065,30 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
       ms.push({ key: m[1], start: m.index, end: re.lastIndex });
       if (m[0].length === 0) re.lastIndex++;
     }
-    var best = null;
-    for (var i = 0; i < ms.length; i++) {
-      if (ms[i].key !== 'A') continue;
-      var seq = [ms[i]], expect = 1;
-      for (var j = i + 1; j < ms.length; j++) {
-        if (ms[j].key === LETTERS[expect]) {
-          seq.push(ms[j]);
-          expect++;
-          if (expect >= LETTERS.length) break;
-        }
+    var aIdx = -1;
+    for (var i = 0; i < ms.length; i++) if (ms[i].key === 'A') { aIdx = i; break; }
+    if (aIdx < 0) return { stem: part, options: [] };
+
+    /* 从 A 开始按出现顺序收集。两栏排版常见 A C B D 乱序，所以不要求字母递增，
+       只要求最终凑齐 A..最大字母、不重不漏；遇到重复字母说明进入下一题，停。 */
+    var picked = [], have = {}, best = null;
+    function contiguous(list) {
+      if (list.length < 2) return false;
+      var mx = -1, h = {};
+      for (var k = 0; k < list.length; k++) {
+        var ii = LETTERS.indexOf(list[k].key);
+        if (ii > mx) mx = ii;
+        h[list[k].key] = 1;
       }
-      if (seq.length >= 2 && (!best || seq.length > best.length)) best = seq;
+      if (mx + 1 !== list.length) return false;
+      for (var t = 0; t <= mx; t++) if (!h[LETTERS[t]]) return false;
+      return true;
+    }
+    for (var j = aIdx; j < ms.length && picked.length < LETTERS.length; j++) {
+      var kk = ms[j].key;
+      if (have[kk]) break;
+      have[kk] = 1; picked.push(ms[j]);
+      if (contiguous(picked)) best = picked.slice();
     }
     if (!best) return { stem: part, options: [] };
 
@@ -1059,10 +1098,11 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
       var txt = part.slice(best[k].end, end).replace(/\s+/g, ' ').trim();
       var cut = txt.search(/【\s*(?:答案|解析|考点|详解|正确答案|参考答案)|(?:答案|解析|考点)\s*[：:]/);
       if (cut >= 0) txt = txt.slice(0, cut);
-      txt = txt.replace(/[（(]\s*[)）]/g, '').replace(/[，,。.；;、\s]+$/,'').trim();
+      txt = txt.replace(/[（(]\s*[)）]/g, '').replace(/[，,。.；;、\s]+$/, '').trim();
       opts.push({ key: best[k].key, text: txt });
     }
     if (opts.some(function (o) { return !o.text; })) return { stem: part, options: [] };
+    opts.sort(function (a, b) { return LETTERS.indexOf(a.key) - LETTERS.indexOf(b.key); });
     return { stem: part.slice(0, best[0].start), options: opts };
   }
 
@@ -1209,7 +1249,11 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
           return true;
         }
       }
-      if (qs.no === 1 && lastNo >= 3 && buf && bufferHasAnswer(buf.lines)) return true;  // 题号重新起算
+      /* 题号重新起算（按模块分别编号 1..N 的卷子，答案又统一放在卷末速查表时很常见） */
+      if (qs.no === 1 && lastNo >= 3) {
+        if (looksLikeQuestion(qs.text)) return true;
+        if (buf && (bufferHasAnswer(buf.lines) || /[A-H]\s*[.．、)）]\s*\S/.test(buf.lines.join('\n')))) return true;
+      }
       return false;
     }
 
@@ -1784,6 +1828,76 @@ select#cmNewBase,select#aiProvider{width:100%;padding:10px 12px;border:1px solid
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>var SAMPLE = [{"title":"第一章 常识判断","qs":[{"n":1,"st":"下列关于我国地理的表述，正确的一项是（ ）","op":["A.黄河是我国最长的河流","B.长江流经我国十一个省级行政区","C.珠穆朗玛峰位于我国与尼泊尔交界处","D.太湖是我国最大的淡水湖"],"an":"C","at":"","ex":"黄河不是最长的河流，长江最长，A 项错误；长江流经十一个省级行政区，B 项正确但本题为单选，C\n项表述准确，珠峰位于中尼边界；太湖不是最大淡水湖，鄱阳湖最大，D 项错误。故本题选 C。","t":"single"},{"n":2,"st":"下列属于我国四大发明的是（ ）","op":["A.造纸术","B.印刷术","C.指南针","D.火药"],"an":"ABCD","at":"","ex":"四大发明为造纸术、印刷术、指南针、火药，故全选。","t":"multi"},{"n":3,"st":"判断：光年是时间单位。（ ）","op":["A.正确","B.错误"],"an":"B","at":"","ex":"光年是长度单位，表示光在一年内传播的距离。","t":"single"},{"n":4,"st":"下列哪一项不属于二十四节气？","op":["A.立春","B.小满","C.中秋","D.大雪"],"an":"C","at":"","ex":"","t":"single"},{"n":5,"st":"下列关于成语的表述，不正确的一项是（ ）","op":["A.“三人成虎”比喻谣言重复多次就能使人信以为真","B.“一鼓作气”出自《曹刿论战》","C.“毛遂自荐”比喻自告奋勇，自己推荐自己","D.“四面楚歌”形容环境热闹喧哗"],"an":"D","at":"","ex":"四面楚歌形容陷入四面受敌、孤立无援的境地。","t":"single"},{"n":6,"st":"下列关于科技常识的说法，正确的是（ ）","op":["A.北斗系统属于区域导航系统","B.5G 的峰值速率远高于 4G","C.量子计算机已经全面取代传统计算机","D.人工智能不需要数据支撑"],"an":"B","at":"","ex":"","t":"single"},{"n":7,"st":"根据《民法典》，下列说法正确的是（ ）","op":["A.八周岁以上的未成年人为限制民事行为能力人","B.十六周岁以上的自然人为成年人","C.法人不能独立承担责任","D.民事主体不包括非法人组织"],"an":"A","at":"","ex":"十八周岁以上的自然人为成年人，B 项错误；法人独立承担责任，C 项错误。","t":"single"},{"n":8,"st":"下列关于能源的说法，错误的是（ ）","op":["A.太阳能属于可再生能源","B.煤炭属于化石能源","C.核能属于可再生能源","D.风能属于清洁能源"],"an":"C","at":"","ex":"","t":"single"},{"n":9,"st":"下列各项中，与“刻舟求剑”寓意相近的是（ ）","op":["A.守株待兔","B.量体裁衣","C.因地制宜","D.随机应变"],"an":"A","at":"","ex":"","t":"single"},{"n":10,"st":"下列关于我国行政区划的说法，正确的是（ ）","op":["A.我国共有 23 个省","B.自治区共有 5 个","C.直辖市共有 5 个","D.特别行政区共有 3 个"],"an":"B","at":"","ex":"","t":"single"}]},{"title":"第二章 言语理解","qs":[{"n":1,"st":"填入划横线部分最恰当的一项是：经过长期努力，我国生态文明建设取得了______的成 就。","op":["A.显而易见","B.举世瞩目","C.一目了然","D.有目共睹"],"an":"B","at":"","ex":"“举世瞩目”强调成就为世界所关注，与“长期努力”“生态文明建设”搭配最恰当。","t":"single"},{"n":2,"st":"这段文字意在说明：城市更新不能简单地推倒重来，而应在保留城市记忆的基础上推进。","op":["A.城市更新应注重保留历史文脉","B.城市更新必须大拆大建","C.城市记忆并不重要","D.城市更新与居民无关"],"an":"A","at":"","ex":"","t":"single"},{"n":3,"st":"下列句子中没有语病的一项是（ ）","op":["A.通过这次活动，使我们提高了认识","B.能否取得好成绩，取决于平时的努力","C.他的写作水平有了明显的进步和提高","D.为了防止事故不再发生，我们加强了管理"],"an":"B","at":"","ex":"","t":"single"},{"n":4,"st":"将以下句子重新排列，语序最恰当的是（ ）","op":["A.①②③④","B.②①④③","C.④①②③","D.③④①②"],"an":"B","at":"","ex":"","t":"single"},{"n":5,"st":"下列词语中，加点字读音相同的一组是（ ）","op":["A.处理／相处","B.重复／重量","C.差别／出差","D.教书／教育"],"an":"A","at":"","ex":"","t":"single"},{"n":6,"st":"“我们要坚持以人民为中心的发展思想。”这句话的主干是（ ）","op":["A.我们坚持思想","B.我们要坚持以人民为中心","C.发展思想","D.坚持以人民为中心"],"an":"A","at":"","ex":"","t":"single"}]},{"title":"第三章 数量关系","qs":[{"n":1,"st":"某商品原价 200 元，先涨价 10%，再降价 10%，现价为（ ）元。","op":["A.200","B.198","C.202","D.220"],"an":"B","at":"","ex":"200×1.1×0.9=198。","t":"single"},{"n":2,"st":"甲乙两人合作完成一项工作，甲单独做需 10 天，乙单独做需 15 天，两人合作需（ ） 天。","op":["A.5","B.6","C.7","D.8"],"an":"B","at":"","ex":"","t":"single"},{"n":3,"st":"一个数的 1.5 倍是 45，这个数是（ ）","op":["A.25","B.30","C.35","D.40"],"an":"B","at":"","ex":"","t":"single"},{"n":4,"st":"某班有男生 24 人，女生 18 人，男生比女生多（ ）","op":["A.25%","B.33.3%","C.20%","D.30%"],"an":"B","at":"","ex":"","t":"single"},{"n":5,"st":"计算 1+2+3+…+100 的结果是（ ）","op":["A.4950","B.5000","C.5050","D.5100"],"an":"C","at":"","ex":"","t":"single"}]}];
+/* ===== 内置小巧知识包：行测各模块解题要点 + 申论答题框架 =====
+   用途：给手机内置的 DeepSeek-1.5B 小模型做“提示增强”（相当于把要点复习资料塞进提示词里），
+   不是改模型权重，而是让模型按正确的公式/口诀/句式去推理和写解析，减少胡编。 */
+(function (root) {
+  'use strict';
+  root.DS_KNOW = {
+    rules: [
+      /* 设问/句式 → 解题要点（先匹配先得） */
+      ['最能削弱', '削弱题：优先找否定论点的选项；其次拆桥（切断论据与结论的联系）；再次否定论据。加强题反过来：搭桥、补充论据、排除他因。'],
+      ['最能加强', '加强题：搭桥（在论据和结论之间建立联系）最强，其次补充新论据、排除他因；无关项、偷换概念一律不选。'],
+      ['削弱|加强|质疑|支持上述', '论证题：先找论点和论据，再判断选项是搭桥/拆桥、搭桥加强、拆桥削弱，无关选项直接排除。'],
+      ['如果.{0,15}(那么|则)|只有.{0,15}才|除非', '翻译推理：如果A那么B → A→B；只有A才B → B→A；除非A否则B → 非A→B。推理规则：肯前必肯后，否后必否前，否前肯后不确定。'],
+      ['真话|假话|只有一人', '真假推理：先找矛盾关系（一真一假），再看其余话真假；假设法逐项验证最快。'],
+      ['由此可以推出|可以得出|据此可知', '日常结论：只选从材料能直接推出的，警惕偷换概念、绝对化表述、无中生有。'],
+      ['定义[：:]|上述定义|该定义', '定义判断：拆出主体、客体、目的、方式、条件、结果六要素，逐项对照选项，缺一要素即排除。'],
+      ['关系(最为|最)相似|关系最相近|最为类似', '类比推理：先看语义关系（近义/反义/象征），再看逻辑关系（全同、包含、并列、交叉、对应、因果、顺承），最后看语法关系（主谓、动宾、偏正）。'],
+      ['填入|横线|最恰当|依次填入', '逻辑填空：找语境对应——解释说明、反义对应、并列呼应、递进；比较词义侧重、感情色彩、搭配对象，优选最贴切的一组。'],
+      ['语序|排列顺序|重新排列|顺序最恰当', '语句排序：先定首句（排除指代词、关联词后半句开头的），再用指代词、关联词、时间顺序捆绑，最后验证逻辑顺序。'],
+      ['最适合.{0,6}标题|作为.{0,4}标题|最恰当的标题', '标题填入：抓文段中心，标题要概括主题词且生动，排除只覆盖局部或范围过大的选项。'],
+      ['主要说明|意在说明|意在强调|主旨|概括最准确|主要观点|核心观点', '中心理解：找主旨句——转折之后是重点（但是、然而）、因果结论是重点（因此、所以）、必要条件是对策（只有…才、必须）、总分结构看总句；对策优先于问题。'],
+      ['符合文意|不符合文意|理解(正确|错误)', '细节判断：逐项回原文定位比对，错误类型：偷换概念、以偏概全、无中生有、因果倒置、混淆时态、绝对表述。']
+    ],
+    point: {
+      '工程问题': '赋值工作总量为各时间的最小公倍数，效率=总量÷时间，合作效率相加。',
+      '行程问题': '路程=速度×时间；相遇用速度和，追及用速度差；往返问题画线段图，平均速度=总路程÷总时间。',
+      '经济利润': '利润=售价−成本，利润率=利润÷成本，折后价=定价×折扣；设成本或售价为未知数，找等量关系列方程。',
+      '排列组合': '分类用加法、分步用乘法；有顺序用排列A(n,m)，无顺序用组合C(n,m)；相邻用捆绑，不相邻用插空。',
+      '概率问题': '概率=满足条件的情况数÷总情况数；正难则反，用1减去对立事件概率。',
+      '几何问题': '长方形面积=长×宽，圆面积=πr²，三角形面积=底×高÷2，球体积=4/3πr³，勾股定理；相似三角形对应边成比例。',
+      '最值问题': '构造最不利情况再+1；和一定时，两数越接近积越大、差越大和的影响越小；排序后取极端值。',
+      '容斥问题': '两集合：|A∪B|=|A|+|B|−|A∩B|；三集合：A+B+C−两两交集+三者交集；总数=都不+至少一项。',
+      '计算问题': '裂项相消、错位相减、尾数法、倍数特性（3/9看各位数字和，4看末两位，25看末两位）；周期问题看余数。',
+      '增长率': 'r=(现期−基期)÷基期=增长量÷基期；间隔增长率=r1+r2+r1×r2；年均增长率估算 (现期/基期)^(1/n)−1 ≈ 差值÷基期÷n。',
+      '增长量': '增长量=现期−基期=现期×r÷(1+r)；r≈1/n 时增长量≈现期÷(n+1)。',
+      '比重': '现期比重=A÷B；基期比重=A÷B×(1+b)÷(1+a)；两期比重差=A÷B×(a−b)÷(1+a)，先判方向（a>b上升），差值小于|a−b|。',
+      '平均数': '平均数=总量÷份数；平均数增长率=(a−b)÷(1+b)；平均增长量=(末期−初期)÷年份数。',
+      '倍数': 'A是B的几倍=A÷B；A比B多几倍=A÷B−1。',
+      '基期现期': '基期量=现期量÷(1+r)，现期量=基期量×(1+r)。',
+      '综合分析': '先挑好算的选项验证（简单计算、直接读数），遇到需要复杂计算的选项先跳过。',
+      '简单计算': '直接读数或简单加减，注意单位和时间范围，排序题先看最值定位。',
+      '图形推理': '依次看位置（平移、旋转、翻转）、样式（加减同异、黑白运算）、属性（对称、曲直、开闭）、数量（点线面角素）、空间重构（相对面、公共边）。',
+      '定义判断': '拆出主体、客体、目的、方式、条件、结果六要素，逐项对照，缺一即排除。',
+      '类比推理': '先语义，再逻辑（全同、包含、并列、交叉、对应、因果），再语法（主谓、动宾、偏正）。',
+      '翻译推理': '如果A那么B → A→B；只有A才B → B→A；肯前必肯后，否后必否前。',
+      '削弱加强': '削弱优先否定论点，其次拆桥，再次否定论据；加强优先搭桥，其次补充论据；无关项排除。',
+      '真假推理': '找矛盾（一真一假），假设验证，绕开矛盾看其余。',
+      '日常结论': '只选能直接推出的，警惕绝对化、无中生有、偷换概念。',
+      '语句排序': '定首句（排除指代词/关联词后半句），捆绑指代与关联词，验证顺序。',
+      '标题填入': '抓中心主题词，标题要概括且契合文体。',
+      '中心理解': '找主旨句：转折后、结论词后、必要条件/对策句、总分总句；对策优先于问题表述。',
+      '细节判断': '回原文逐项定位比对，警惕偷换概念、以偏概全、无中生有、因果倒置。',
+      '逻辑填空': '找语境对应（解释、反义、并列、递进），比词义侧重、感情色彩、固定搭配。',
+      '政治': '抓关键词和时政常识，近一年重要会议、重要论述为高频考点；用排除法去掉明显错误项。',
+      '法律': '看清法律关系与主体权限、行为性质、责任后果；新法与宪法常识优先。',
+      '经济': '需求与价格反向变动；货币政策（利率、存款准备金率）与财政政策（税收、支出）区分；GDP、CPI、基尼系数含义。',
+      '人文历史': '朝代顺序、代表人物与作品、成语典故出处；用排除法。',
+      '科技生活': '理化生常识、安全急救、生活现象原理；优先排除绝对化与反常识选项。',
+      '地理国情': '气候类型、地形地势、河流湖泊、行政区划、时区；结合常识排除。',
+      '公文管理': '公文格式（标题、主送机关、正文、落款）与文种适用范围（请示、报告、通知、函、批复）。'
+    },
+    module: {
+      '资料分析': '资料分析先看问题再回材料找数据；单位、时间、同比/环比别弄错；选项差距大用估算截位直除，差距小精算；常用公式：基期=现期/(1+r)，增长量=现期×r/(1+r)，比重差=A/B×(a−b)/(1+a)。',
+      '数量关系': '数量关系先识别题型再用对应公式，能代入选项就代入验证；工程赋值总量、行程画图、利润列方程、排列组合分类分步、最值构造最不利。',
+      '判断推理': '判断推理先认题型：图形看位置样式属性数量，定义拆要素，类比看语义逻辑语法，逻辑题先找论点和论据，翻译题套推理规则。',
+      '言语理解与表达': '言语理解先找文段中心句：转折后、因果结论、必要条件/对策、总分结构；逻辑填空找语境对应；细节题回原文比对。',
+      '常识判断': '常识判断用排除法+关键词联想，不确定时选表述最稳妥、最符合常识的选项。',
+      '申论': '申论小题按“总括句+分条要点”作答，每条用“动词+宾语”的短句，要点来自材料原词；对策题由问题反推，针对性强；公文注意标题、称谓、正文、落款四部分；大作文采用五段三分式：开头引题立论，三个分论点并列或递进，结尾回扣升华。'
+    }
+  };
+})(typeof window !== 'undefined' ? window : this);
 /* ================= 私人刷题助手 · 前端 ================= */
 (function () {
 'use strict';
@@ -2055,7 +2169,7 @@ function viewHome() {
       '<label class="btn btn-white" for="pdfInput">' + ICON.upload + '导入 PDF 试卷</label>' +
       '<button class="btn btn-glass" data-act="import-text">' + ICON.paste + '粘贴文本</button>' +
     '</div>' +
-    '<div class="hero-links"><button data-act="view-backup">备份数据</button><i>·</i><label class="linkbtn" for="jsonInput">从备份恢复</label><i>·</i><button data-act="ai-settings">AI 接口设置</button></div>' +
+    '<div class="hero-links"><button data-act="view-backup">备份数据</button><i>·</i><label class="linkbtn" for="jsonInput">从备份恢复</label></div>' +
     (window.self !== window.top ? '<div class="emb-hint">如果点了没反应，请在预览卡片右上角「打开 / 全屏」后使用</div>' : '') +
   '</section>';
 
@@ -2111,9 +2225,9 @@ function viewHome() {
   }
 
   html += '<div class="tips"><b>使用提示</b><br>' +
-    '1. 支持带文字层的 PDF（Word 导出、题库软件导出等）；扫描件或拍照版请用「粘贴文本」导入。<br>' +
-    '2. 答案支持【答案】A、答案：A、参考答案：A，多选写成 ABCD；没有答案的题可在「补充答案」里批量填。<br>' +
-    '3. 也可以直接把 PDF 文件拖进这个页面导入。<br>' +
+    '1. 支持带文字层的 PDF（Word 导出、题库软件导出等）；App 版内置离线 OCR，扫描版 PDF、拍照图片也能识别（网页版没有 OCR，请用「粘贴文本」）。<br>' +
+    '2. 答案支持【答案】A、答案：A、参考答案：A、故正确答案为 A，多选写成 ABCD；没有答案的题可在「补充答案」里批量填。<br>' +
+    '3. 也可以直接把 PDF / 图片文件拖进这个页面导入。<br>' +
     '4. 数据保存在当前浏览器本地，换设备或清理缓存前请先「备份数据」。' +
     '</div>';
   html += '<p class="foot">Yu行测刷题工具 · 数据不出本机</p>';
@@ -2490,6 +2604,140 @@ function render(scroll) {
   if (scroll) window.scrollTo(0, 0);
 }
 
+/* ---------- 离线 OCR（仅安卓 App：内置 Tesseract 中文语言包，能读扫描件/图片） ---------- */
+function ocrAvailable() {
+  if (!window.AndroidOCR || typeof window.AndroidOCR.ocrImage !== 'function') return false;
+  try { return !!window.AndroidOCR.available(); } catch (e) { return false; }
+}
+function ocrStatus() {
+  try { return JSON.parse(window.AndroidOCR.status()); } catch (e) { return { state: 'error', message: '读不到文字识别状态' }; }
+}
+function ocrEnsure() {
+  return new Promise(function (resolve, reject) {
+    if (!ocrAvailable()) { reject(new Error('当前环境没有内置 OCR（仅 App 版支持）')); return; }
+    var st = ocrStatus();
+    if (st.ready) { resolve(st); return; }
+    openModal({
+      title: '准备文字识别（OCR）',
+      body: '<p style="font-size:13px;line-height:1.8;color:#39445a;margin:0 0 12px">首次使用要把简体中文识别语言包装到手机存储（约 2.5MB），只需一次。</p>' +
+        '<div class="pbar" id="ocrBar" style="height:8px"><i style="width:0%"></i></div>' +
+        '<p id="ocrMsg" style="margin:10px 0 0;font-size:12.5px;color:#6d7789">准备中…</p>' +
+        '<p style="font-size:12px;line-height:1.7;color:#8b95a7;margin:12px 0 0">识别全程在本机离线完成，扫描版试卷每页约需 2–6 秒。</p>',
+      footer: ''
+    });
+    try { window.AndroidOCR.prepare(); } catch (e) { reject(e); return; }
+    var t0 = Date.now();
+    var timer = setInterval(function () {
+      var s2 = ocrStatus();
+      var bar = $('#ocrBar i'), msg = $('#ocrMsg');
+      if (bar) bar.style.width = (s2.state === 'ready' ? 100 : s2.state === 'copying' ? 40 : 70) + '%';
+      if (msg) msg.textContent = s2.message || '准备中…';
+      if (s2.ready) { clearInterval(timer); closeModal(); resolve(s2); return; }
+      if (s2.state === 'error') { clearInterval(timer); closeModal(); reject(new Error(s2.message || 'OCR 初始化失败')); return; }
+      if (Date.now() - t0 > 120000) { clearInterval(timer); closeModal(); reject(new Error('OCR 准备超时')); }
+    }, 300);
+  });
+}
+function ocrImage(dataUrl) {
+  return new Promise(function (resolve, reject) {
+    if (!ocrAvailable()) { reject(new Error('当前环境不支持 OCR')); return; }
+    var id;
+    try { id = window.AndroidOCR.ocrImage(dataUrl); }
+    catch (e) { reject(e); return; }
+    var t0 = Date.now();
+    var timer = setInterval(function () {
+      var r;
+      try { r = JSON.parse(window.AndroidOCR.poll(id)); }
+      catch (e) { clearInterval(timer); reject(e); return; }
+      if (r && r.done) {
+        clearInterval(timer);
+        try { window.AndroidOCR.release(id); } catch (e) {}
+        if (r.err) reject(new Error(r.err)); else resolve(r.text || '');
+        return;
+      }
+      if (Date.now() - t0 > 120000) { clearInterval(timer); try { window.AndroidOCR.release(id); } catch (e) {} reject(new Error('OCR 识别超时')); }
+    }, 250);
+  });
+}
+/* 把页面画到白色底画布再转 JPEG，避免透明底/大图占内存 */
+function canvasToJpeg(canvas) {
+  try { return canvas.toDataURL('image/jpeg', 0.82); } catch (e) { return canvas.toDataURL('image/png'); }
+}
+/* 用 pdf.js 把 PDF 每一页渲染成图片再交给原生 OCR（扫描版 PDF 没有文字层时用） */
+function ocrPdfPages(file, onStep) {
+  return new Promise(function (resolve, reject) {
+    if (!ensurePdfReady()) { reject(new Error('PDF 组件未加载')); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var opts = { data: new Uint8Array(fr.result), useSystemFonts: true };
+      opts.cMapUrl = 'https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/';
+      opts.cMapPacked = true;
+      window.pdfjsLib.getDocument(opts).promise.then(function (doc) {
+        var pages = [], i = 1;
+        function step() {
+          if (i > doc.numPages) { try { doc.destroy(); } catch (e) {} resolve(pages); return; }
+          doc.getPage(i).then(function (page) {
+            var vp1 = page.getViewport({ scale: 1 });
+            var scale = Math.min(2.6, Math.max(1.5, 1500 / (vp1.width || 595)));
+            var vp = page.getViewport({ scale: scale });
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+            var ctx2 = canvas.getContext('2d');
+            ctx2.fillStyle = '#ffffff'; ctx2.fillRect(0, 0, canvas.width, canvas.height);
+            onStep && onStep(i, doc.numPages, 'render');
+            return page.render({ canvasContext: ctx2, viewport: vp }).promise.then(function () {
+              var url = canvasToJpeg(canvas);
+              canvas.width = 0; canvas.height = 0;
+              onStep && onStep(i, doc.numPages, 'ocr');
+              return ocrImage(url);
+            }).then(function (txt) {
+              pages.push(String(txt || '').split(/\r?\n/).map(QP.normalizeLine).filter(function (x) { return !!x; }));
+              i++;
+              setTimeout(step, 0);
+            });
+          }).catch(reject);
+        }
+        step();
+      }).catch(reject);
+    };
+    fr.onerror = reject;
+    fr.readAsArrayBuffer(file);
+  });
+}
+/* 单独一张图片（拍照、截图）OCR */
+function ocrImageFile(file, onStep) {
+  return new Promise(function (resolve, reject) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxW = 1600;
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          var c2 = canvas.getContext('2d');
+          c2.fillStyle = '#ffffff'; c2.fillRect(0, 0, w, h);
+          c2.drawImage(img, 0, 0, w, h);
+          var url = canvasToJpeg(canvas);
+          canvas.width = 0; canvas.height = 0;
+          onStep && onStep(1, 1, 'ocr');
+          ocrImage(url).then(function (txt) {
+            resolve([String(txt || '').split(/\r?\n/).map(QP.normalizeLine).filter(function (x) { return !!x; })]);
+          }).catch(reject);
+        } catch (e) { reject(e); }
+      };
+      img.onerror = function () { reject(new Error('图片打不开')); };
+      img.src = fr.result;
+    };
+    fr.onerror = reject;
+    fr.readAsDataURL(file);
+  });
+}
+function isImageFile(f) { return /\.(png|jpe?g|bmp|webp)$/i.test(f.name || '') || /^image\//i.test(f.type || ''); }
+function isPdfFile(f) { return /\.pdf$/i.test(f.name || '') || /pdf/i.test(f.type || ''); }
+
 /* ---------- 解析 PDF ---------- */
 function ensurePdfReady() {
   if (pdfInited) return true;
@@ -2530,14 +2778,16 @@ function readPdf(file, onPage) {
       opts.cMapUrl = 'https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/';
       opts.cMapPacked = true;
       window.pdfjsLib.getDocument(opts).promise.then(function (doc) {
-        var pages = [];
+        var pages = [], totalChars = 0;
         var i = 1;
         function step() {
-          if (i > doc.numPages) { try { doc.destroy(); } catch (e) {} resolve(pages); return; }
+          if (i > doc.numPages) { try { doc.destroy(); } catch (e) {} resolve({ pages: pages, chars: totalChars, numPages: doc.numPages }); return; }
           doc.getPage(i).then(function (page) {
             return page.getTextContent();
           }).then(function (tc) {
-            pages.push(QP.linesFromPdfText(tc.items));
+            var ls = QP.linesFromPdfText(tc.items);
+            pages.push(ls);
+            totalChars += ls.join('').length;
             onPage && onPage(i, doc.numPages);
             i++;
             setTimeout(step, 0);
@@ -2552,67 +2802,138 @@ function readPdf(file, onPage) {
 }
 function handlePdfFiles(files) {
   if (!files || !files.length) return;
-  if (!ensurePdfReady()) { toast('PDF 解析组件未加载，请刷新页面后重试'); return; }
   var list = Array.prototype.slice.call(files);
-  progressModal('正在解析 PDF', '准备中…', 5);
-  var allPages = [];
-  var idx = 0;
+  var needPdf = list.some(isPdfFile);
+  if (needPdf && !ensurePdfReady()) { toast('PDF 解析组件未加载，请刷新页面后重试'); return; }
+  var imgOnly = list.every(isImageFile);
+  if (imgOnly && !ocrAvailable()) {
+    openModal({
+      title: '图片识别要用 App 版',
+      body: '<p style="font-size:14px;line-height:1.8;color:#39445a">网页版没有内置文字识别（OCR），读不了图片。</p>' +
+        '<p style="font-size:13px;line-height:1.8;color:#6d7789">请安装「Yu行测刷题工具」安卓 App（内置离线 OCR，扫描版 PDF 和照片都能识别）；或者用「粘贴文本」把题目贴进来。</p>',
+      footer: '<button class="btn btn-ghost" data-close>关闭</button>'
+    });
+    return;
+  }
+  progressModal('正在解析文件', '准备中…', 5);
+  var allPages = [], totalChars = 0, idx = 0;
   function nextFile() {
     if (idx >= list.length) { finishAll(); return; }
     var f = list[idx];
+    if (isImageFile(f)) {
+      updateProgress('正在识别图片《' + f.name + '》（' + (idx + 1) + '/' + list.length + '）', 10 + Math.round(idx / list.length * 55));
+      ocrEnsure().then(function () {
+        return ocrImageFile(f, function (p, tp, phase) {
+          updateProgress('OCR 识别图片：《' + f.name + '》', 20 + Math.round(idx / list.length * 50));
+        });
+      }).then(function (pages) {
+        allPages = allPages.concat(pages);
+        idx++;
+        setTimeout(nextFile, 0);
+      }).catch(function (e) { failFile(e); });
+      return;
+    }
     updateProgress('正在读取《' + f.name + '》（' + (idx + 1) + '/' + list.length + '）', 5 + Math.round(idx / list.length * 60));
     readPdf(f, function (p, tp) {
       var pct = 5 + Math.round((idx + p / tp) / list.length * 60);
       updateProgress('正在提取文字：《' + f.name + '》第 ' + p + '/' + tp + ' 页', pct);
-    }).then(function (pages) {
-      allPages = allPages.concat(pages);
+    }).then(function (out) {
+      allPages = allPages.concat(out.pages);
+      totalChars += out.chars;
       idx++;
       setTimeout(nextFile, 0);
-    }).catch(function (e) {
-      closeModal();
-      openModal({
-        title: '这个 PDF 打不开',
-        body: '<p style="font-size:14px;line-height:1.8;color:#39445a">' + esc((e && e.message) || '解析失败') +
-          '</p><p style="font-size:13px;line-height:1.8;color:#6d7789">可能是加密 PDF、文件损坏，或不是标准 PDF。可以先用阅读器另存为 PDF，或改用「粘贴文本」导入。</p>',
-        footer: '<button class="btn btn-primary" data-close>知道了</button>'
-      });
+    }).catch(function (e) { failFile(e); });
+  }
+  function failFile(e) {
+    closeModal();
+    openModal({
+      title: '这个文件打不开',
+      body: '<p style="font-size:14px;line-height:1.8;color:#39445a">' + esc((e && e.message) || '解析失败') +
+        '</p><p style="font-size:13px;line-height:1.8;color:#6d7789">可能是加密 PDF、文件损坏，或不是标准 PDF。可以先用阅读器另存为 PDF，或改用「粘贴文本」导入。</p>',
+      footer: '<button class="btn btn-primary" data-close>知道了</button>'
     });
   }
   function finishAll() {
-    updateProgress('正在整理题目…', 70);
-    setTimeout(function () {
-      var lines = QP.dedupeNoise(allPages);
-      var chars = lines.join('').length;
-      if (chars < 60) {
-        closeModal();
-        openModal({
-          title: '没有提取到文字',
-          body: '<p style="font-size:14px;line-height:1.8;color:#39445a">这份 PDF 里没有可提取的文字，可能是扫描件或图片版。</p>' +
-            '<p style="font-size:13px;line-height:1.8;color:#6d7789">建议：<br>1. 用带 OCR 的工具把试卷转成文字后，用「粘贴文本」导入；<br>2. 或找一份文字版 PDF（例如题库软件导出的）。</p>',
-          footer: '<button class="btn btn-ghost" data-close>关闭</button><button class="btn btn-primary" data-act="import-text">粘贴文本导入</button>'
-        });
-        return;
-      }
-      var res = QP.parseAllAuto(lines);
-      var n = 0;
-      res.chapters.forEach(function (c) { n += c.questions.length; });
-      if (!n) {
-        closeModal();
-        openModal({
-          title: '没识别出题目',
-          body: '<p style="font-size:14px;line-height:1.8;color:#39445a">文字提取成功了，但没匹配到「1．题干 / A．选项 / 【答案】A」这样的结构。</p>' +
-            '<p style="font-size:13px;line-height:1.8;color:#6d7789">常见原因：题号不是 1．2．3．形式，或选项与题干挤在同一行且没有 A/B/C/D 标记。可以改用「粘贴文本」手工整理格式后再导入。</p>',
-          footer: '<button class="btn btn-ghost" data-close>关闭</button><button class="btn btn-primary" data-act="import-text">粘贴文本导入</button>'
-        });
-        return;
-      }
-      closeModal();
-      var name = list[0].name.replace(/\.pdf$/i, '');
-      if (list.length > 1) name += ' 等' + list.length + '份';
-      showPreview(res, name);
-    }, 30);
+    /* 扫描版 / 拍照版：整份几乎没有文字层 → App 内用内置 OCR 逐页识别 */
+    if (totalChars < 60 && !imgOnly && ocrAvailable()) {
+      runOcrFiles(list, 0, [], function (pages) { finishLines(pages, list); }, failFile);
+      return;
+    }
+    finishLines(allPages, list);
   }
   nextFile();
+}
+/* 依次对多个文件跑 OCR（PDF 逐页渲染 / 图片直接识别） */
+function runOcrFiles(list, idx, acc, done, fail) {
+  if (idx >= list.length) { done(acc); return; }
+  var f = list[idx];
+  progressModal('正在用 OCR 识别扫描件', '准备文字识别引擎…', 8);
+  ocrEnsure().then(function () {
+    var onStep = function (p, tp, phase) {
+      var base = 8 + Math.round(idx / list.length * 70);
+      var span = Math.round(70 / list.length);
+      var pct = base + Math.round((p - (phase === 'render' ? 1 : 0.5)) / tp * span);
+      updateProgress((phase === 'render' ? '正在渲染页面：《' : 'OCR 识别中：《') + f.name + '》第 ' + p + '/' + tp + ' 页', Math.max(8, Math.min(95, pct)));
+    };
+    return isImageFile(f) ? ocrImageFile(f, onStep) : ocrPdfPages(f, onStep);
+  }).then(function (pages) {
+    var next = acc.concat(pages);
+    setTimeout(function () { runOcrFiles(list, idx + 1, next, done, fail); }, 0);
+  }).catch(function (e) {
+    closeModal();
+    if (fail) fail(e); else toast('OCR 失败：' + (e && e.message));
+  });
+}
+/* 把去噪后的文本行整理成题，进预览确认 */
+function finishLines(allPages, list) {
+  updateProgress('正在整理题目…', 88);
+  setTimeout(function () {
+    var lines = QP.dedupeNoise(allPages);
+    var chars = lines.join('').length;
+    if (chars < 60) {
+      closeModal();
+      openModal({
+        title: '没有提取到文字',
+        body: '<p style="font-size:14px;line-height:1.8;color:#39445a">这份 PDF 里没有可提取的文字，可能是扫描件或图片版。</p>' +
+          '<p style="font-size:13px;line-height:1.8;color:#6d7789">建议：<br>1. 安装 App 版，内置离线 OCR，可以直接识别扫描件和照片；<br>2. 用带 OCR 的工具把试卷转成文字后，用「粘贴文本」导入；<br>3. 或找一份文字版 PDF（例如题库软件导出的）。</p>',
+        footer: '<button class="btn btn-ghost" data-close>关闭</button><button class="btn btn-primary" data-act="import-text">粘贴文本导入</button>'
+      });
+      return;
+    }
+    var res = QP.parseAllAuto(lines);
+    var n = 0;
+    res.chapters.forEach(function (c) { n += c.questions.length; });
+    if (!n) {
+      closeModal();
+      openModal({
+        title: '没识别出题目',
+        body: '<p style="font-size:14px;line-height:1.8;color:#39445a">文字提取成功了，但没匹配到「1．题干 / A．选项 / 【答案】A」这样的结构。</p>' +
+          '<p style="font-size:13px;line-height:1.8;color:#6d7789">常见原因：题号不是 1．2．3．形式，或选项与题干挤在同一行且没有 A/B/C/D 标记。可以改用「粘贴文本」手工整理格式后再导入。</p>',
+        footer: '<button class="btn btn-ghost" data-close>关闭</button><button class="btn btn-primary" data-act="import-text">粘贴文本导入</button>'
+      });
+      return;
+    }
+    closeModal();
+    var name = (list && list[0] ? list[0].name : '').replace(/\.(pdf|png|jpe?g|bmp|webp)$/i, '');
+    if (list && list.length > 1) name += ' 等' + list.length + '份';
+    pendingFiles = (list || []).slice();
+    showPreview(res, name);
+  }, 30);
+}
+var pendingFiles = [];
+function ocrRerun() {
+  if (!pendingFiles.length) { toast('找不到原始文件，请重新导入'); return; }
+  if (!ocrAvailable()) { toast('当前环境不支持 OCR'); return; }
+  closeModal();
+  runOcrFiles(pendingFiles, 0, [], function (pages) {
+    finishLines(pages, pendingFiles);
+  }, function (e) {
+    openModal({
+      title: 'OCR 识别失败',
+      body: '<p style="font-size:14px;line-height:1.8;color:#39445a">' + esc((e && e.message) || '识别失败') + '</p>',
+      footer: '<button class="btn btn-ghost" data-close>关闭</button>'
+    });
+  });
 }
 function showPreview(res, defaultName) {
   var all = [];
@@ -2680,7 +3001,8 @@ function showPreview(res, defaultName) {
       '</div>' + secTxt + weakTxt + lostTxt +
       '<div style="font-size:12px;color:#8b95a7;margin:0 0 8px">前 3 题预览</div>' + preview +
       (noAns ? '<p style="font-size:12.5px;line-height:1.7;color:#a2701c;margin:8px 0 4px">有 ' + noAns + ' 题没识别到答案，导入后可在题库菜单「补充答案」，刷题时也能逐题自评。</p>' : ''),
-    footer: '<button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-act="confirm-import">导入题库</button>'
+    footer: (ocrAvailable() ? '<button class="btn btn-ghost" data-act="ocr-again">文字乱？用 OCR 重识</button>' : '') +
+      '<button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" data-act="confirm-import">导入题库</button>'
   });
 }
 var lastDiagText = '';
@@ -2835,10 +3157,9 @@ function openBankMenu(bank) {
       '<button class="btn btn-ghost btn-block" data-act="rename-bank" data-id="' + bank.id + '">重命名题库</button>' +
       '<button class="btn btn-ghost btn-block" data-act="merge-answer" data-id="' + bank.id + '">补充答案（按题号）</button>' +
       '<button class="btn btn-ghost btn-block" data-act="cat-list" data-id="' + bank.id + '">逐题调整分类（可手工改）</button>' +
-      '<button class="btn btn-primary btn-block" data-act="offline-run" data-id="' + bank.id + '">本地识别题型与考点（免 Key，秒出）</button>' +
+      '<button class="btn btn-primary btn-block" data-act="offline-run" data-id="' + bank.id + '">本地识别题型与考点（离线，秒出）</button>' +
       (dsAvailable() ? '<button class="btn btn-ghost btn-block" data-act="ds-run" data-id="' + bank.id + '">内置 DeepSeek 识别（离线，慢一点）</button>' : '') +
-      '<button class="btn btn-ghost btn-block" data-act="ai-run" data-id="' + bank.id + '">AI 增强识别（可选，要填免费 Key）</button>' +
-      '<button class="btn btn-ghost btn-block" data-act="ai-settings">AI 接口设置</button>' +
+      (dsAvailable() ? '<button class="btn btn-ghost btn-block" data-act="ds-ana-all" data-id="' + bank.id + '">内置 DeepSeek 补全解析（离线，逐题生成）</button>' : '') +
       '<button class="btn btn-ghost btn-block" data-act="cat-manage">分类体系设置（自定义名称）</button>' +
       '<button class="btn btn-ghost btn-block" data-act="resplit-module" data-id="' + bank.id + '">按分类重新分组（模块 > 考点）</button>' +
       '<button class="btn btn-ghost btn-block" data-act="resplit-point" data-id="' + bank.id + '">只看考点（模块 · 考点分组）</button>' +
@@ -3195,128 +3516,8 @@ function openCatList(bank) {
       '<button class="btn btn-ghost" data-close>完成</button>'
   });
 }
-/* ---------- AI 自动分类（免费 API） ---------- */
-var AI_PRESETS = [
-  { id: 'openrouter', label: 'OpenRouter（有免费模型，浏览器直连）', url: 'https://openrouter.ai/api/v1/chat/completions', model: 'meta-llama/llama-3.1-8b-instruct:free', tip: 'openrouter.ai 注册后在 Keys 页创建，带有 :free 后缀的模型免费' },
-  { id: 'siliconflow', label: '硅基流动 SiliconFlow（注册送额度）', url: 'https://api.siliconflow.cn/v1/chat/completions', model: 'Qwen/Qwen2.5-7B-Instruct', tip: 'cloud.siliconflow.cn 注册后在 API 密钥页创建' },
-  { id: 'zhipu', label: '智谱 GLM-4-Flash（免费）', url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model: 'glm-4-flash', tip: 'bigmodel.cn 注册后在 API Keys 页创建' },
-  { id: 'groq', label: 'Groq（免费额度，速度很快）', url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.1-8b-instant', tip: 'console.groq.com 注册后在 API Keys 创建' },
-  { id: 'custom', label: '自定义（OpenAI 兼容接口）', url: '', model: '', tip: '填完整的 /chat/completions 地址与模型名' }
-];
-function aiPreset(id) {
-  for (var i = 0; i < AI_PRESETS.length; i++) if (AI_PRESETS[i].id === id) return AI_PRESETS[i];
-  return AI_PRESETS[0];
-}
-function aiCfg() {
-  if (!DB.ai) DB.ai = { provider: 'openrouter', url: AI_PRESETS[0].url, model: AI_PRESETS[0].model, key: '', batch: 8, newCats: false, fixType: true };
-  var c = DB.ai;
-  if (!c.provider) c.provider = 'openrouter';
-  if (!c.url) c.url = aiPreset(c.provider).url;
-  if (!c.model) c.model = aiPreset(c.provider).model;
-  if (!c.batch) c.batch = 8;
-  return c;
-}
-function openAiSettings(msg) {
-  var c = aiCfg();
-  openModal({
-    title: 'AI 接口设置（可选）',
-    body: (msg ? '<p class="cat-tip" style="margin:0 0 10px;color:#a2701c">' + esc(msg) + '</p>' : '') +
-      '<p class="cat-tip" style="margin:0 0 12px">不填也能用：题库菜单里的「本地识别题型与考点」完全在本机跑，不需要 Key。' +
-        '这里填一个免费 Key 只是让模型再读一遍题干，语义判断更细。Key 只存在本机浏览器里，不上传任何服务器。</p>' +
-      '<div class="field"><label>服务商</label><select id="aiProvider">' +
-        AI_PRESETS.map(function (p) { return '<option value="' + p.id + '"' + (p.id === c.provider ? ' selected' : '') + '>' + esc(p.label) + '</option>'; }).join('') +
-      '</select></div>' +
-      '<div class="field"><label>接口地址</label><input id="aiUrl" type="text" value="' + esc(c.url) + '" placeholder="https://…/chat/completions"></div>' +
-      '<div class="field"><label>模型名</label><input id="aiModel" type="text" value="' + esc(c.model) + '" placeholder="meta-llama/llama-3.1-8b-instruct:free"></div>' +
-      '<div class="field"><label>API Key</label><input id="aiKey" type="password" value="' + esc(c.key) + '" placeholder="sk-…" autocomplete="off"></div>' +
-      '<div class="field"><label>每批题数（越小越稳）</label><input id="aiBatch" type="number" min="3" max="20" value="' + c.batch + '"></div>' +
-      '<label class="chk-row"><input type="checkbox" id="aiNewCats"' + (c.newCats ? ' checked' : '') + '> 允许 AI 新增分类（关掉时只归入现有分类）</label>' +
-      '<label class="chk-row"><input type="checkbox" id="aiFixType"' + (c.fixType ? ' checked' : '') + '> 同时修正题型（仅对还没做过的题生效）</label>' +
-      '<p class="cat-tip" id="aiTip">' + esc(aiPreset(c.provider).tip) + '</p>',
-    footer: '<button class="btn btn-ghost" data-act="ai-test">测试连接</button>' +
-      '<button class="btn btn-primary" data-act="ai-save">保存</button>'
-  });
-}
-function saveAiSettings(silent) {
-  var c = aiCfg();
-  var pv = $('#aiProvider');
-  if (pv) {
-    c.provider = pv.value;
-    var p = aiPreset(c.provider);
-    if (c.provider !== 'custom') {
-      c.url = p.url;
-      c.model = p.model;
-    }
-  }
-  var url = $('#aiUrl'), model = $('#aiModel'), key = $('#aiKey'), batch = $('#aiBatch');
-  if (url) c.url = url.value.trim();
-  if (model) c.model = model.value.trim();
-  if (key) c.key = key.value.trim();
-  if (batch) c.batch = Math.max(3, Math.min(20, parseInt(batch.value, 10) || 8));
-  var nc = $('#aiNewCats'), ft = $('#aiFixType');
-  if (nc) c.newCats = !!nc.checked;
-  if (ft) c.fixType = !!ft.checked;
-  save();
-  if (!silent) { closeModal(); toast('设置已保存'); }
-  return c;
-}
-function aiChat(messages, cb) {
-  var c = aiCfg();
-  if (!c.key) { cb(new Error('还没填 API Key')); return; }
-  var ctrl = null, timer = null;
-  try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
-  aiRun.ctrl = ctrl;
-  timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
-  var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + c.key };
-  if (c.provider === 'openrouter') { headers['X-Title'] = 'Yu行测刷题工具'; }
-  fetch(c.url, {
-    method: 'POST', headers: headers,
-    body: JSON.stringify({ model: c.model, messages: messages, temperature: 0, max_tokens: 1500, stream: false }),
-    signal: ctrl ? ctrl.signal : undefined
-  }).then(function (r) {
-    return r.text().then(function (t) {
-      if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + String(t).slice(0, 160));
-      var j; try { j = JSON.parse(t); } catch (e) { throw new Error('返回不是 JSON：' + String(t).slice(0, 120)); }
-      var msg = j && j.choices && j.choices[0] && (j.choices[0].message || j.choices[0].delta);
-      var content = msg && msg.content;
-      if (!content) throw new Error('返回内容为空，检查模型名');
-      if (typeof content !== 'string') content = JSON.stringify(content);
-      cb(null, content);
-    });
-  }).catch(function (e) {
-    cb(e && e.name === 'AbortError' ? new Error('请求超时') : e);
-  }).then(function () {
-    clearTimeout(timer);
-    aiRun.ctrl = null;
-  });
-}
-function aiParseItems(txt) {
-  var s = String(txt || '').replace(/```json|```/g, '');
-  var items = null, i, j;
-  i = s.indexOf('['); j = s.lastIndexOf(']');
-  if (i > -1 && j > i) {
-    try { items = JSON.parse(s.slice(i, j + 1)); } catch (e) { items = null; }
-  }
-  if (!items) {
-    i = s.indexOf('{'); j = s.lastIndexOf('}');
-    if (i > -1 && j > i) {
-      try {
-        var o = JSON.parse(s.slice(i, j + 1));
-        items = o.items || o.results || o.data || (Array.isArray(o) ? o : null);
-      } catch (e) { items = null; }
-    }
-  }
-  if (!Array.isArray(items)) {
-    /* 最后兜底：逐条正则抠 {"i":1,"cat":"…","type":"…"} */
-    items = [];
-    var re = /\{[^{}]*\}/g, m;
-    while ((m = re.exec(s)) !== null) {
-      try { items.push(JSON.parse(m[0])); } catch (e) { }
-    }
-  }
-  return items.filter(function (x) { return x && typeof x === 'object'; });
-}
-function aiNormCat(name) {
+/* ---------- 分类名归一化（把模型输出的分类名对齐到本地分类体系） ---------- */
+function normCatName(name) {
   var s = String(name || '').replace(/[\s「」“”"'《》]/g, '');
   if (!s) return '';
   var arr = catList(), i;
@@ -3325,34 +3526,7 @@ function aiNormCat(name) {
     var n = String(arr[i].name || '').replace(/\s/g, '');
     if (n && (s.indexOf(n) > -1 || n.indexOf(s) > -1) && Math.min(n.length, s.length) >= 2) return arr[i].name;
   }
-  if (aiCfg().newCats) {
-    var nn = s.slice(0, 12);
-    addCat(nn, '');
-    return nn;
-  }
   return catExists('其他题目') ? '其他题目' : '未分类';
-}
-var TYPE_MAP = { '单选题': 'single', '单选': 'single', '多选题': 'multi', '多选': 'multi', '不定项': 'multi', '判断题': 'judge', '判断': 'judge', '填空题': 'blank', '填空': 'blank' };
-function aiApplyItems(bank, batch, items) {
-  var c = aiCfg(), n = 0, seen = {};
-  items.forEach(function (it) {
-    var idx = parseInt(it.i != null ? it.i : (it.no != null ? it.no : it.index), 10);
-    if (!idx || idx < 1 || idx > batch.length) return;
-    var q = batch[idx - 1];
-    if (!q || seen[q.id]) return;
-    var cat = aiNormCat(it.cat || it.category || it.分类);
-    if (cat && (!q.cat || q.catAuto)) { q.cat = cat; q.catAuto = 1; seen[q.id] = 1; n++; }
-    if (c.fixType) {
-      var t = TYPE_MAP[String(it.type || it.题型 || '').replace(/\s/g, '')];
-      if (t && !DB.records[q.id]) {
-        if (t === 'judge') { q.judge = q.judge || '对'; }
-        else if (t !== 'blank') { q.type = t; }
-      }
-    }
-  });
-  rebuildModules(bank);
-  save();
-  return n;
 }
 /* ---------- 离线识别：不联网、不填 Key，纯本地判定题型与考点 ---------- */
 /* 题库当前是按考点分组的话，识别完仍按考点重建 */
@@ -3511,6 +3685,7 @@ function dsClassify(bank, onlyUnset) {
       }
       var batch = targets.slice(idx, idx + size);
       var body = '判断下面每道行测题的模块与考点。\n' +
+        '判定顺序：先看题干问的是什么动作（削弱/加强/填入/排序/图形/属于…定义/关系相似 → 判断推理或言语），再看选项形态（四个短数字 → 数量关系，带百分数/统计 → 资料分析，短句常识 → 常识判断）。\n' +
         '模块只能从这些里选一个：' + names + '、其他题目。\n' +
         '考点写 2 到 6 个字，例如：逻辑填空、中心理解、工程问题、图形推理、比重、法律。\n' +
         '只输出 JSON 数组，不要解释，不要代码块：\n' +
@@ -3524,7 +3699,7 @@ function dsClassify(bank, onlyUnset) {
             var k = parseInt(it.i || it.no || it.index, 10);
             if (!k || k < 1 || k > batch.length) return;
             var q = batch[k - 1];
-            var cat = aiNormCat(it.cat || it.category || it.分类);
+            var cat = normCatName(it.cat || it.category || it.分类);
             if (cat && (!q.cat || q.catAuto)) { q.cat = cat; q.catAuto = 1; ok++; }
             var pt = String(it.point || it.考点 || '').replace(/\s/g, '').slice(0, 10);
             if (pt && !q.point) { q.point = pt; q.pointAuto = 1; }
@@ -3542,102 +3717,121 @@ function dsClassify(bank, onlyUnset) {
     toast('模型不可用：' + e.message);
   });
 }
+/* 从内置知识包里挑出与这道题相关的解题要点，塞进提示词给小模型当“复习资料” */
+function dsKnowHint(q) {
+  var K = window.DS_KNOW || {};
+  var out = [], saw = {};
+  function push(t) { if (t && !saw[t]) { saw[t] = 1; out.push(t); } }
+  var cls = QP.classify(q) || {};
+  var mod = q.cat || cls.module || '';
+  var point = q.point || cls.point || '';
+  var stemOpts = String(q.stem || '') + ' ' + (q.options || []).map(function (o) { return o.text || ''; }).join(' ');
+  if (K.point && point && K.point[point]) push(K.point[point]);
+  if (K.point) {
+    var extra = K.point[mod] || '';
+    if (extra) push(extra);
+  }
+  if (K.module && mod && K.module[mod]) push(K.module[mod]);
+  /* 申论/主观题：没有选项的长题 */
+  if ((!q.options || q.options.length < 2) && String(q.stem || '').length >= 60 && K.module && K.module['申论']) push(K.module['申论']);
+  var rules = K.rules || [];
+  for (var i = 0; i < rules.length && out.length < 3; i++) {
+    try { if (new RegExp(rules[i][0]).test(stemOpts)) push(rules[i][1]); } catch (e) {}
+  }
+  return out.slice(0, 2).join('');
+}
+function dsClean(txt) {
+  var t = String(txt || '');
+  /* R1 蒸馏模型会带 <think> 块或残留的关闭标记，去掉只要正文 */
+  t = t.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^[\s\S]*?<\/think>/, '').replace(/<\/think>/g, '');
+  t = t.replace(/```[a-zA-Z]*\n?/g, '').replace(/```/g, '');
+  return t.replace(/^\s+|\s+$/g, '');
+}
+function dsExplain(q) {
+  var ans = (q.answer || []).join('');
+  var hint = dsKnowHint(q);
+  var cls = QP.classify(q) || {};
+  var modTxt = (q.cat || cls.module || '') + (q.point || cls.point ? '·' + (q.point || cls.point) : '');
+  var opts = (q.options || []).map(function (o) { return o.key + '．' + String(o.text || '').replace(/\s+/g, ' ').slice(0, 70); }).join(' ');
+  var body;
+  if (ans) {
+    body = '行测题解析。这道题的正确答案是 ' + ans + '。\n' +
+      '请用2到3句简体中文说明为什么选 ' + ans + (opts ? '、其他选项错在哪里' : '') + '。不要重复题干，不要用markdown，不要编造数据。\n' +
+      (modTxt ? '题型：' + modTxt + '\n' : '') +
+      (hint ? '解题要点：' + hint + '\n' : '') +
+      '题干：' + String(q.stem || '').replace(/\s+/g, ' ').slice(0, 420) + '\n' +
+      (opts ? '选项：' + opts : '');
+  } else {
+    body = '行测题解答。请先写出正确答案的选项字母，再用2到3句简体中文说明理由。不要重复题干，不要用markdown。\n' +
+      (modTxt ? '题型：' + modTxt + '\n' : '') +
+      (hint ? '解题要点：' + hint + '\n' : '') +
+      '题干：' + String(q.stem || '').replace(/\s+/g, ' ').slice(0, 420) + '\n' +
+      (opts ? '选项：' + opts : '');
+  }
+  return dsEnsure().then(function () { return dsAsk(body, 220); }).then(function (txt) {
+    var t = dsClean(txt);
+    if (!t) throw new Error('模型没有输出内容');
+    return t;
+  });
+}
 function dsAnalysis(bank, q) {
+  openModal({
+    title: '正在生成解析',
+    body: '<p style="font-size:13px;line-height:1.8;color:#39445a;margin:0">1.5B 小模型在手机上写一段解析大约要十几秒，请稍等。</p>',
+    footer: ''
+  });
   dsEnsure().then(function () {
-    openModal({
-      title: '正在生成解析',
-      body: '<p style="font-size:13px;line-height:1.8;color:#39445a;margin:0">1.5B 小模型在手机上写一段解析大约要十几秒，请稍等。</p>',
-      footer: ''
-    });
-    var body = '请解答这道行测题，先给出正确选项，再用两三句话说明理由。用简体中文纯文本，不要 markdown，不要重复题干。\n' +
-      '题干：' + String(q.stem || '').replace(/\s+/g, ' ').slice(0, 500) + '\n' +
-      '选项：' + (q.options || []).map(function (o) { return o.key + '．' + String(o.text || '').slice(0, 60); }).join('  ');
-    return dsAsk(body, 260).then(function (txt) {
-      var t = String(txt || '').trim();
-      if (!t) throw new Error('模型没有输出内容');
-      q.analysis = t;
-      if (!q.analysisAuto) q.analysisAuto = 1;
-      save();
-      closeModal();
-      render(false);
-      toast('解析已生成');
-    });
+    return dsExplain(q);
+  }).then(function (t) {
+    q.analysis = t;
+    if (!q.analysisAuto) q.analysisAuto = 1;
+    save();
+    closeModal();
+    render(false);
+    toast('解析已生成');
   }).catch(function (e) {
     closeModal();
     toast('生成失败：' + e.message);
   });
 }
-
-var aiRun = { stop: false, ctrl: null };
-function aiClassify(bank, onlyUnset) {
-  var c = aiCfg();
-  if (!c.key) { openAiSettings('先填一个免费 API Key 才能用 AI 自动分类。'); return; }
+/* 用内置模型把整个题库里还没有解析的题逐题补上（离线，较慢，可后台跑） */
+function dsAnaAll(bank) {
   var all = allQuestions(bank);
-  var targets = onlyUnset ? all.filter(function (q) { return !q.cat; }) : all.slice();
-  if (!targets.length) { toast('没有需要识别的题目'); return; }
-  var size = Math.max(3, Math.min(20, parseInt(c.batch, 10) || 8));
-  var names = catList().map(function (x) { return x.name; }).filter(function (x) { return x !== '其他题目'; }).join('、');
-  var sys = '你是行测题库分类助手。根据题目的题干和选项，判断每道题所属分类与题型。\n' +
-    '分类只能从以下清单中选择一个：' + names + (aiCfg().newCats ? '' : '、其他题目') + '。\n' +
-    '题型只能是：单选题、多选题、判断题、填空题。\n' +
-    '只输出 JSON 数组，每项形如 {"i":1,"cat":"数量关系","type":"单选题"}，i 是题目序号。不要解释，不要代码块。';
-  aiRun.stop = false;
-  var i = 0, done = 0, okN = 0, failN = 0, rounds = 0, errStop = '';
-  openModal({
-    title: 'AI 自动分类 · ' + bank.name,
-    body: '<div id="aiProg"><div class="pbar" style="height:8px"><i style="width:0%"></i></div>' +
-      '<p style="margin:12px 0 0;font-size:13px;color:#6d7789">准备中…</p></div>',
-    footer: '<button class="btn btn-ghost" data-act="ai-stop">停止</button>'
-  });
-  function tick() {
-    var el = $('#aiProg i');
-    if (el) el.style.width = Math.round(done / targets.length * 100) + '%';
-    var p = $('#aiProg p');
-    if (p) p.textContent = '已处理 ' + done + ' / ' + targets.length + ' 题' + (failN ? '（' + failN + ' 题请求失败）' : '');
-  }
-  function finish() {
-    closeModal();
-    rebuildModules(bank);
-    save();
-    render(true);
-    if (errStop) {
-      openModal({
-        title: '接口报错，已停止',
-        body: '<p style="font-size:13px;line-height:1.8;color:#39445a;margin:0 0 10px">' + esc(errStop) + '</p>' +
-          '<p class="cat-tip">常见原因：Key 填错或已失效、该模型没有免费额度、接口地址不是 /chat/completions 结尾、或该服务不允许网页直接调用（跨域被拦）。换成别的服务商或模型再试。</p>',
-        footer: '<button class="btn btn-ghost" data-act="ai-settings">改设置</button><button class="btn btn-ghost" data-close>关闭</button>'
-      });
-      return;
-    }
-    toast('AI 分类完成：更新 ' + okN + ' 题' + (failN ? '，' + failN + ' 题失败' : '') + (aiRun.stop ? '（已手动停止）' : ''));
-  }
-  function step() {
-    if (aiRun.stop || i >= targets.length) { finish(); return; }
-    var batch = targets.slice(i, i + size);
-    var lines = batch.map(function (q, k) {
-      var opts = (q.options || []).map(function (o) {
-        return o.key + '．' + String(o.text || '').replace(/\s+/g, '').slice(0, 36);
-      }).join(' ');
-      return (k + 1) + '. ' + String(q.stem || '').replace(/\s+/g, ' ').slice(0, 240) + (opts ? ' || ' + opts : '');
-    }).join('\n');
-    aiChat([{ role: 'system', content: sys }, { role: 'user', content: '题目如下：\n' + lines }], function (err, content) {
-      if (err) {
-        failN += batch.length;
-        /* Key 无效或余额不足就没必要继续重试 */
-        if (/401|403|invalid|unauthor|api key|quota|balance|余额|失败|超时|Failed to fetch|跨域|CORS/i.test(err.message || '')) {
-          errStop = String(err.message || '').slice(0, 160);
-          aiRun.stop = true;
-        }
-      } else {
-        okN += aiApplyItems(bank, batch, aiParseItems(content));
-      }
-      i += size; done = Math.min(targets.length, i); rounds++;
-      tick();
-      setTimeout(step, 150);
+  var targets = all.filter(function (q) { return !String(q.analysis || '').trim(); });
+  if (!targets.length) { toast('这个题库的题都已有解析'); return; }
+  dsEnsure().then(function () {
+    var i = 0, ok = 0, fail = 0;
+    openModal({
+      title: '内置模型补全解析 · ' + bank.name,
+      body: '<div class="pbar" id="dsaProg" style="height:8px"><i style="width:0%"></i></div>' +
+        '<p id="dsaTxt" style="margin:12px 0 0;font-size:13px;color:#6d7789">准备中…</p>' +
+        '<p class="cat-tip" style="margin:10px 0 0">共 ' + targets.length + ' 题没有解析，小模型每题约 10–20 秒。' +
+        '可以点关闭让它后台继续，解析会自动保存。</p>',
+      footer: ''
     });
-  }
-  tick();
-  step();
+    function tick() {
+      var bar = $('#dsaProg i'), txt = $('#dsaTxt');
+      if (bar) bar.style.width = Math.round(i / targets.length * 100) + '%';
+      if (txt) txt.textContent = '已处理 ' + i + ' / ' + targets.length + ' 题（成功 ' + ok + (fail ? '，失败 ' + fail : '') + '）';
+    }
+    function step() {
+      if (i >= targets.length) {
+        save(); closeModal(); render(true);
+        toast('解析补全完成：成功 ' + ok + ' 题' + (fail ? '，失败 ' + fail + ' 题' : ''));
+        return;
+      }
+      var q = targets[i];
+      dsExplain(q).then(function (t) {
+        q.analysis = t; if (!q.analysisAuto) q.analysisAuto = 1; ok++;
+        if (i % 3 === 0) save();
+      }).catch(function () { fail++; }).then(function () {
+        i++; tick();
+        setTimeout(step, 120);
+      });
+    }
+    tick();
+    step();
+  }).catch(function (e) { toast('模型不可用：' + e.message); });
 }
 
 function exportBank(bank) {
@@ -3761,6 +3955,7 @@ document.addEventListener('click', function (e) {
   switch (act) {
     /* 首页 */
     case 'import-pdf': $('pdfInput').click(); break;
+    case 'ocr-again': ocrRerun(); break;
     case 'import-text': openTextImport(); break;
     case 'load-sample': loadSample(); break;
     case 'pick-bank': DB.lastBank = id; save(); render(true); break;
@@ -3803,37 +3998,6 @@ document.addEventListener('click', function (e) {
       break;
     }
     case 'bank-menu': openBankMenu(getBank(id)); break;
-    /* AI 自动分类 */
-    case 'ai-settings': openAiSettings(); break;
-    case 'ai-save': saveAiSettings(); break;
-    case 'ai-test': {
-      saveAiSettings(true);
-      var tp = $('#aiTip');
-      if (tp) tp.textContent = '正在测试…';
-      aiChat([{ role: 'user', content: '只回复两个字：可以' }], function (err, content) {
-        var t = $('#aiTip');
-        if (t) t.textContent = err ? ('连接失败：' + String(err.message || err)) : ('连接成功，模型回复：' + String(content).slice(0, 40));
-      });
-      break;
-    }
-    case 'ai-run': {
-      var ab = getBank(id);
-      if (!ab) break;
-      var un = allQuestions(ab).filter(function (q) { return !q.cat; }).length;
-      closeModal();
-      openModal({
-        title: 'AI 自动识别分类',
-        body: '<p style="font-size:13.5px;line-height:1.8;color:#39445a;margin:0 0 12px">可选增强：用已配置的免费接口，把题干和选项发给模型判断分类，比本地规则更懂语义。共 ' +
-            allQuestions(ab).length + ' 题，其中 ' + un + ' 题还没分类。</p>' +
-          '<p class="cat-tip" style="margin:0 0 14px">不想填 Key 就用上级菜单的「本地识别」，一样能出分类和考点。已手工改过的题也会被 AI 重新判断。</p>' +
-          '<div style="display:flex;flex-direction:column;gap:9px">' +
-            '<button class="btn btn-primary btn-block" data-act="ai-run-all" data-id="' + ab.id + '">全部 ' + allQuestions(ab).length + ' 题重新识别</button>' +
-            '<button class="btn btn-ghost btn-block" data-act="ai-run-unset" data-id="' + ab.id + '"' + (un ? '' : ' disabled') + '>只识别未分类的 ' + un + ' 题</button>' +
-          '</div>',
-        footer: '<button class="btn btn-ghost" data-act="ai-settings">接口设置</button><button class="btn btn-ghost" data-close>取消</button>'
-      });
-      break;
-    }
     case 'offline-run': {
       var ob = getBank(id);
       if (!ob) break;
@@ -3842,7 +4006,7 @@ document.addEventListener('click', function (e) {
       openModal({
         title: '本地识别题型与考点',
         body: '<p style="font-size:13.5px;line-height:1.8;color:#39445a;margin:0 0 10px">' +
-            '在本机按「卷面分区 → 材料题 → 设问句式 → 选项形态 → 关键词」逐级判定，不联网、不用 Key，几百题一秒出结果。</p>' +
+            '在本机按「卷面分区 → 材料题 → 设问句式 → 选项形态 → 关键词」逐级判定，不联网，几百题一秒出结果。</p>' +
           '<p class="cat-tip" style="margin:0 0 12px">共 ' + allQuestions(ob).length + ' 题，其中 ' + oun +
             ' 题还没分类。手工改过的分类不会被覆盖。</p>' +
           '<div style="display:flex;flex-direction:column;gap:9px">' +
@@ -3861,7 +4025,7 @@ document.addEventListener('click', function (e) {
       openModal({
         title: '内置 DeepSeek 识别',
         body: '<p style="font-size:13.5px;line-height:1.8;color:#39445a;margin:0 0 10px">' +
-            '用安装包里自带的 DeepSeek-R1-Distill-Qwen-1.5B 在手机上离线判断模块与考点，不需要网络和 Key。</p>' +
+            '用安装包里自带的 DeepSeek-R1-Distill-Qwen-1.5B 在手机上离线判断模块与考点，不需要网络。</p>' +
           '<p class="cat-tip" style="margin:0 0 12px">手机 CPU 推理比较慢，一般每题 5–15 秒，几百题要跑很久；' +
             '只想快速分好类，用上面的「本地识别」更划算。共 ' + allQuestions(db).length + ' 题，' +
             dun + ' 题还没分类。</p>' +
@@ -3873,6 +4037,7 @@ document.addEventListener('click', function (e) {
       });
       break;
     }
+    case 'ds-ana-all': { var d0 = getBank(id); if (d0) { closeModal(); dsAnaAll(d0); } break; }
     case 'ds-run-all': { var d1 = getBank(id); if (d1) { closeModal(); dsClassify(d1, false); } break; }
     case 'ds-run-unset': { var d2 = getBank(id); if (d2) { closeModal(); dsClassify(d2, true); } break; }
     case 'ds-ana': {
@@ -3882,9 +4047,6 @@ document.addEventListener('click', function (e) {
     }
     case 'offline-all': { var oa = getBank(id); if (oa) offlineClassify(oa, false); break; }
     case 'offline-unset': { var ou = getBank(id); if (ou) offlineClassify(ou, true); break; }
-    case 'ai-run-all': { var aa = getBank(id); if (aa) { closeModal(); aiClassify(aa, false); } break; }
-    case 'ai-run-unset': { var au = getBank(id); if (au) { closeModal(); aiClassify(au, true); } break; }
-    case 'ai-stop': aiRun.stop = true; if (aiRun.ctrl) { try { aiRun.ctrl.abort(); } catch (e) {} } toast('已停止'); break;
     case 'cat-manage': openCatManager(); break;
     case 'cat-add': {
       var nm = ($('#cmNewName') && $('#cmNewName').value) || '';
@@ -4092,16 +4254,7 @@ document.addEventListener('change', function (e) {
       if (inp) c.classList.toggle('on', inp.checked);
     });
   }
-  if (e.target && e.target.id === 'aiProvider') {
-    var p = aiPreset(e.target.value);
-    if (p.id !== 'custom') {
-      var u = $('#aiUrl'), m = $('#aiModel');
-      if (u) u.value = p.url;
-      if (m) m.value = p.model;
-    }
-    var tp = $('#aiTip');
-    if (tp) tp.textContent = p.tip;
-  }
+
 });
 
 document.addEventListener('input', function (e) {
@@ -4130,10 +4283,10 @@ document.addEventListener('input', function (e) {
 document.addEventListener('drop', function (e) {
   if (!e.dataTransfer) return;
   var files = Array.prototype.slice.call(e.dataTransfer.files || []);
-  var pdfs = files.filter(function (f) { return /\.pdf$/i.test(f.name) || /pdf/i.test(f.type); });
-  if (!pdfs.length) return;
+  var ok = files.filter(function (f) { return isPdfFile(f) || (ocrAvailable() && isImageFile(f)); });
+  if (!ok.length) return;
   e.preventDefault();
-  handlePdfFiles(pdfs);
+  handlePdfFiles(ok);
 });
 
 document.addEventListener('keydown', function (e) {
@@ -4215,6 +4368,28 @@ function boot() {
 })();
 
 boot();
+})();
+</script>
+<script>
+/* PWA：离线缓存 + 添加到主屏幕后独立运行（iOS Safari / Android Chrome 都支持）
+   只在 http(s) 托管时挂载，单文件本地打开不会产生 404。 */
+(function () {
+  var http = location.protocol === 'http:' || location.protocol === 'https:';
+  if (!http) return;
+  function link(rel, href, extra) {
+    var l = document.createElement('link');
+    l.rel = rel; l.href = href;
+    if (extra) Object.keys(extra).forEach(function (k) { l.setAttribute(k, extra[k]); });
+    document.head.appendChild(l);
+  }
+  link('manifest', 'manifest.webmanifest');
+  link('apple-touch-icon', 'icon-180.png');
+  link('icon', 'icon-192.png', { sizes: '192x192' });
+  link('icon', 'icon.svg', { type: 'image/svg+xml' });
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
 })();
 </script>
 </body>
